@@ -6,28 +6,28 @@
   <meta name="description" content="Batedeiras planetárias Sinmag para confeitaria e panificação. Vários volumes, velocidades variáveis e construção em aço inox.">
   <link rel="stylesheet" href="../style.css">
   <style>
-    .prod-hero{padding:calc(var(--nav-h)+5rem) 3rem 5rem;background:var(--bg2);border-bottom:1px solid var(--border2);display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:end;}
+    .prod-hero{padding:calc(var(--nav-h)+5rem) 3rem 5rem;background:var(--navy2);border-bottom:1px solid var(--border2);display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:end;}
     .prod-hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border2);}
-    .prod-stat{background:var(--bg2);padding:1.5rem;}
-    .prod-stat-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--gold);}
+    .prod-stat{background:var(--navy2);padding:1.5rem;}
+    .prod-stat-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--cyan);}
     .prod-stat-label{font-size:0.75rem;color:var(--text-muted);}
     .modelos-section{padding:7rem 3rem;}
     .modelos-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border2);margin-top:3rem;}
     .modelo-card{background:var(--bg);padding:2rem 1.5rem;position:relative;overflow:hidden;transition:background 0.2s;}
-    .modelo-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 0.35s;}
-    .modelo-card:hover{background:var(--bg3);}.modelo-card:hover::after{transform:scaleX(1);}
-    .modelo-badge{display:inline-block;font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;padding:3px 10px;border:1px solid var(--border);color:var(--gold-dim);margin-bottom:1.25rem;}
+    .modelo-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--cyan);transform:scaleX(0);transform-origin:left;transition:transform 0.35s;}
+    .modelo-card:hover{background:var(--navy3);}.modelo-card:hover::after{transform:scaleX(1);}
+    .modelo-badge{display:inline-block;font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;padding:3px 10px;border:1px solid var(--border);color:var(--blue-mid);margin-bottom:1.25rem;}
     .modelo-name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:var(--text);margin-bottom:0.25rem;}
-    .modelo-cap{font-size:0.78rem;color:var(--gold);margin-bottom:1rem;}
+    .modelo-cap{font-size:0.78rem;color:var(--cyan);margin-bottom:1rem;}
     .modelo-desc{font-size:0.78rem;color:var(--text-muted);line-height:1.65;margin-bottom:1.5rem;}
     .modelo-specs{display:flex;flex-direction:column;gap:0.4rem;padding-top:1.25rem;border-top:1px solid var(--border2);}
     .spec-row{display:flex;justify-content:space-between;font-size:0.72rem;}
     .spec-label{color:var(--text-dim);}.spec-val{color:var(--text-muted);}
-    .dif-section{background:var(--bg2);padding:7rem 3rem;}
+    .dif-section{background:var(--navy2);padding:7rem 3rem;}
     .dif-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;margin-top:3rem;}
-    .dif-item{display:flex;gap:1rem;padding:1.5rem;background:var(--bg3);border:1px solid var(--border2);}
+    .dif-item{display:flex;gap:1rem;padding:1.5rem;background:var(--navy3);border:1px solid var(--border2);}
     .dif-icon{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-    .dif-icon svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.5;}
+    .dif-icon svg{width:16px;height:16px;stroke:var(--cyan);fill:none;stroke-width:1.5;}
     .dif-text h4{font-size:0.88rem;font-weight:500;color:var(--text);margin-bottom:0.3rem;}
     .dif-text p{font-size:0.78rem;color:var(--text-muted);line-height:1.65;}
     .acessorios-section{padding:7rem 3rem;}
@@ -38,10 +38,10 @@
     .rel-section{padding:7rem 3rem;}
     .rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border2);margin-top:2.5rem;}
     .rel-card{background:var(--bg);padding:2rem;display:block;text-decoration:none;transition:background 0.2s;}
-    .rel-card:hover{background:var(--bg3);}
+    .rel-card:hover{background:var(--navy3);}
     .rel-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--text);margin-bottom:0.4rem;}
     .rel-text{font-size:0.78rem;color:var(--text-muted);margin-bottom:1rem;}
-    .rel-link{font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold-dim);}
+    .rel-link{font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--blue-mid);}
     @media(max-width:960px){.prod-hero{grid-template-columns:1fr;gap:3rem;padding:calc(var(--nav-h)+3rem) 1.5rem 3rem;}.modelos-section,.dif-section,.acessorios-section,.rel-section{padding:5rem 1.5rem;}.modelos-grid{grid-template-columns:1fr 1fr;}.rel-grid,.acessorios-grid{grid-template-columns:1fr;}.dif-grid{grid-template-columns:1fr;}}
     @media(max-width:600px){.modelos-grid{grid-template-columns:1fr;}}
   </style>

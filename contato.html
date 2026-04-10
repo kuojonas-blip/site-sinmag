@@ -9,7 +9,7 @@
   <style>
     .page-hero {
       padding: calc(var(--nav-h) + 5rem) 3rem 5rem;
-      background: var(--bg2);
+      background: var(--navy2);
       border-bottom: 1px solid var(--border2);
     }
     .contato-grid {
@@ -20,31 +20,31 @@
     .contato-left {
       padding: 5rem 3rem;
       border-right: 1px solid var(--border2);
-      background: var(--bg2);
+      background: var(--navy2);
     }
     .contato-right { padding: 5rem 3rem; }
     .info-block { margin-bottom: 2.5rem; }
-    .info-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 0.5rem; }
+    .info-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 0.5rem; }
     .info-value { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
-    .info-value a { color: var(--gold); transition: color 0.2s; }
+    .info-value a { color: var(--cyan); transition: color 0.2s; }
     .info-value a:hover { color: var(--gold-light); }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .field { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 0.25rem; }
     .field.full { grid-column: 1/-1; }
     .field label { font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-dim); }
     .field input, .field select, .field textarea {
-      background: var(--bg3); border: 1px solid var(--border2);
+      background: var(--navy3); border: 1px solid var(--border2);
       color: var(--text); font-family: 'DM Sans', sans-serif;
       font-size: 0.88rem; font-weight: 300;
       padding: 0.8rem 1rem; outline: none;
       transition: border-color 0.2s; appearance: none;
     }
-    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold-dim); }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--blue-mid); }
     .field textarea { min-height: 120px; resize: vertical; }
-    .field select option { background: var(--bg3); }
+    .field select option { background: var(--navy3); }
     .form-actions { margin-top: 1.25rem; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
     .form-note { font-size: 0.72rem; color: var(--text-dim); }
-    #form-status { font-size: 0.8rem; color: var(--gold); }
+    #form-status { font-size: 0.8rem; color: var(--cyan); }
     @media(max-width:960px){
       .page-hero{padding:calc(var(--nav-h)+3rem) 1.5rem 3rem;}
       .contato-grid{grid-template-columns:1fr;}
