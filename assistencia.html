@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assistência Técnica | Sinmag Brasil</title>
+  <meta name="description" content="Assistência técnica especializada Sinmag Brasil. Técnicos autorizados, peças originais e atendimento em todo o Brasil.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-hero { padding: calc(var(--nav-h) + 5rem) 3rem 5rem; background: var(--bg2); border-bottom: 1px solid var(--border2); }
+    .at-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border2); margin: 4rem 0; }
+    .at-card { background: var(--bg); padding: 2.5rem 2rem; }
+    .at-icon { width: 44px; height: 44px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; }
+    .at-icon svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+    .at-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 400; color: var(--text); margin-bottom: 0.5rem; }
+    .at-text { font-size: 0.8rem; color: var(--text-muted); line-height: 1.7; }
+    .at-cta-section { background: var(--bg2); padding: 6rem 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; border-top: 1px solid var(--border2); }
+    @media(max-width:960px){
+      .page-hero{padding:calc(var(--nav-h)+3rem) 1.5rem 3rem;}
+      .at-grid{grid-template-columns:1fr;}
+      section{padding:5rem 1.5rem;}
+      .at-cta-section{grid-template-columns:1fr;gap:3rem;padding:5rem 1.5rem;}
+    }
+  </style>
+</head>
+<body>
+<div data-nav></div>
+
+<div class="page-hero">
+  <span class="section-label anim-1">Suporte especializado</span>
+  <h1 class="anim-2">Assistência técnica<br>que <em>não te deixa</em><br>na mão.</h1>
+  <div class="divider anim-3"></div>
+  <p class="anim-4" style="font-size:0.95rem;color:var(--text-muted);line-height:1.85;max-width:520px">
+    Sabemos que seu equipamento parado significa produção parada. Por isso nossa equipe técnica está pronta para atender você com rapidez e eficiência em todo o Brasil.
+  </p>
+</div>
+
+<section style="padding:7rem 3rem">
+  <span class="section-label reveal">O que oferecemos</span>
+  <h2 class="reveal" style="margin-bottom:0">Suporte completo<br>do <em>início ao fim.</em></h2>
+  <div class="at-grid">
+    <div class="at-card reveal">
+      <div class="at-icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div>
+      <div class="at-title">Manutenção preventiva</div>
+      <div class="at-text">Visitas programadas para garantir que seus equipamentos operem sempre no máximo do desempenho e com maior vida útil.</div>
+    </div>
+    <div class="at-card reveal d1">
+      <div class="at-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+      <div class="at-title">Atendimento de emergência</div>
+      <div class="at-text">Suporte prioritário para equipamentos parados. Nossa equipe se mobiliza para minimizar o tempo de inatividade da sua produção.</div>
+    </div>
+    <div class="at-card reveal d2">
+      <div class="at-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div>
+      <div class="at-title">Peças originais</div>
+      <div class="at-text">Estoque de peças genuínas Sinmag no Brasil. Sem esperar importação — reposição rápida com componentes originais de fábrica.</div>
+    </div>
+    <div class="at-card reveal">
+      <div class="at-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+      <div class="at-title">Treinamento operacional</div>
+      <div class="at-text">Capacitação da sua equipe para operação correta e segura dos equipamentos, maximizando rendimento e vida útil.</div>
+    </div>
+    <div class="at-card reveal d1">
+      <div class="at-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+      <div class="at-title">Suporte remoto</div>
+      <div class="at-text">Diagnóstico e orientação por telefone e videoconferência para resolver rapidamente problemas simples sem necessidade de visita.</div>
+    </div>
+    <div class="at-card reveal d2">
+      <div class="at-icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+      <div class="at-title">Garantia e pós-venda</div>
+      <div class="at-text">Acompanhamento pós-instalação para garantir que o equipamento atenda todas as suas expectativas de produção.</div>
+    </div>
+  </div>
+</section>
+
+<div class="at-cta-section">
+  <div class="reveal">
+    <span class="section-label">Precisa de suporte?</span>
+    <h2>Fale com nossa equipe<br><em>agora.</em></h2>
+    <div class="divider"></div>
+    <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.85;margin-bottom:2rem">
+      Nossa equipe técnica atende em todo o Brasil. Entre em contato pelo canal de sua preferência — respondemos com agilidade.
+    </p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap">
+      <a href="https://wa.me/5511999999999" class="btn btn-gold" target="_blank">Abrir chamado no WhatsApp</a>
+      <a href="contato.html" class="btn btn-outline">Formulário de contato</a>
+    </div>
+  </div>
+  <div class="reveal d1" style="display:flex;flex-direction:column;gap:1.5rem">
+    <div style="padding:1.5rem;background:var(--bg3);border:1px solid var(--border2)">
+      <div class="info-label" style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:0.5rem">Assistência técnica</div>
+      <a href="mailto:suporte@sinmag.com.br" style="font-size:0.9rem;color:var(--gold)">suporte@sinmag.com.br</a>
+    </div>
+    <div style="padding:1.5rem;background:var(--bg3);border:1px solid var(--border2)">
+      <div class="info-label" style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:0.5rem">WhatsApp suporte</div>
+      <a href="https://wa.me/5511999999998" style="font-size:0.9rem;color:var(--gold)" target="_blank">(11) 99999-9998</a>
+    </div>
+    <div style="padding:1.5rem;background:var(--bg3);border:1px solid var(--border2)">
+      <div class="info-label" style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:0.5rem">Horário de atendimento</div>
+      <span style="font-size:0.9rem;color:var(--text-muted)">Segunda a sexta, 8h às 18h</span>
+    </div>
+  </div>
+</div>
+
+<div data-footer></div>
+<script src="components.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre a Sinmag Brasil — História e Missão</title>
+  <meta name="description" content="Conheça a história da Sinmag Brasil — mais de 45 anos fabricando equipamentos para panificação presentes em mais de 80 países.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-hero {
+      padding: calc(var(--nav-h) + 5rem) 3rem 5rem;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border2);
+    }
+    .page-hero-inner { max-width: 700px; }
+    .timeline { padding: 7rem 3rem; }
+    .timeline-inner { display: grid; grid-template-columns: 1fr 2px 1fr; gap: 3rem; position: relative; }
+    .timeline-line { background: var(--border); }
+    .timeline-col { display: flex; flex-direction: column; gap: 3rem; }
+    .timeline-col.right { margin-top: 4rem; }
+    .tl-item { }
+    .tl-year { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; color: var(--gold); margin-bottom: 0.35rem; }
+    .tl-title { font-size: 0.88rem; font-weight: 500; color: var(--text); margin-bottom: 0.4rem; }
+    .tl-text { font-size: 0.8rem; color: var(--text-muted); line-height: 1.7; }
+    .values-section { background: var(--bg2); padding: 7rem 3rem; }
+    .values-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border2); margin-top: 3.5rem; }
+    .value-card { background: var(--bg2); padding: 2rem; }
+    .value-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; color: var(--gold-dim); line-height: 1; margin-bottom: 1rem; }
+    .value-title { font-size: 1rem; font-weight: 500; color: var(--text); margin-bottom: 0.5rem; }
+    .value-text { font-size: 0.8rem; color: var(--text-muted); line-height: 1.7; }
+    .mundo-section { padding: 7rem 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .mundo-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border2); border: 1px solid var(--border2); }
+    .mundo-stat { background: var(--bg); padding: 2rem; }
+    .mundo-stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 300; color: var(--gold); line-height: 1; margin-bottom: 0.35rem; }
+    .mundo-stat-label { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+    @media(max-width:960px){
+      .page-hero{padding:calc(var(--nav-h) + 3rem) 1.5rem 3rem;}
+      .timeline{padding:5rem 1.5rem;}
+      .timeline-inner{grid-template-columns:1fr;gap:0;}
+      .timeline-line{display:none;}
+      .timeline-col.right{margin-top:0;}
+      .values-section{padding:5rem 1.5rem;}
+      .values-grid{grid-template-columns:1fr;}
+      .mundo-section{grid-template-columns:1fr;gap:3rem;padding:5rem 1.5rem;}
+      .mundo-stats{grid-template-columns:1fr 1fr;}
+    }
+  </style>
+</head>
+<body>
+<div data-nav></div>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="section-label anim-1">Sobre a Sinmag</span>
+    <h1 class="anim-2">Mais de <em>45 anos</em><br>transformando<br>a panificação mundial.</h1>
+    <div class="divider anim-3"></div>
+    <p class="anim-4" style="font-size:1rem;color:var(--text-muted);line-height:1.85;max-width:560px">
+      Fundada em Taiwan em 1978, a Sinmag nasceu com uma missão clara: criar equipamentos que elevassem o padrão da panificação profissional. Hoje presente em mais de 80 países, a Sinmag Brasil traz essa tradição para o mercado brasileiro.
+    </p>
+  </div>
+</div>
+
+<div class="timeline">
+  <span class="section-label reveal">Nossa trajetória</span>
+  <h2 class="reveal" style="margin-bottom:3.5rem">Uma história de <em>inovação.</em></h2>
+  <div class="timeline-inner">
+    <div class="timeline-col">
+      <div class="tl-item reveal">
+        <div class="tl-year">1978</div>
+        <div class="tl-title">Fundação em Taiwan</div>
+        <div class="tl-text">A Sinmag é fundada em Taipei com foco em desenvolvimento de amassadeiras de alta performance para o mercado asiático.</div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-year">1990</div>
+        <div class="tl-title">Expansão internacional</div>
+        <div class="tl-text">Primeiras exportações para Europa e Américas. A marca começa a ser reconhecida pela durabilidade e precisão dos equipamentos.</div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-year">2005</div>
+        <div class="tl-title">Linha completa de produtos</div>
+        <div class="tl-text">Ampliação do portfólio com câmaras de fermentação, laminadoras e fornos para atender toda a cadeia de panificação.</div>
+      </div>
+    </div>
+    <div class="timeline-line"></div>
+    <div class="timeline-col right">
+      <div class="tl-item reveal">
+        <div class="tl-year">2000</div>
+        <div class="tl-title">80+ países</div>
+        <div class="tl-text">A Sinmag atinge a marca de presença em mais de 80 países, tornando-se referência global em equipamentos para panificação.</div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-year">2010</div>
+        <div class="tl-title">Chegada ao Brasil</div>
+        <div class="tl-text">A Sinmag Brasil é estabelecida, trazendo toda a tecnologia da matriz com suporte técnico local e distribuição nacional.</div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-year">Hoje</div>
+        <div class="tl-title">Referência no mercado brasileiro</div>
+        <div class="tl-text">Presentes em padarias artesanais, redes de franquia e grandes indústrias alimentícias em todo o território nacional.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="values-section">
+  <span class="section-label reveal">Nossos valores</span>
+  <h2 class="reveal">O que nos <em>move</em>.</h2>
+  <div class="values-grid">
+    <div class="value-card reveal">
+      <div class="value-num">01</div>
+      <div class="value-title">Qualidade sem concessões</div>
+      <div class="value-text">Cada peça, cada solda, cada componente é fabricado com os mais altos padrões de qualidade — porque sabemos que sua padaria não pode parar.</div>
+    </div>
+    <div class="value-card reveal d1">
+      <div class="value-num">02</div>
+      <div class="value-title">Inovação contínua</div>
+      <div class="value-text">Investimos em pesquisa e desenvolvimento para que nossos equipamentos acompanhem as tendências da panificação mundial e as necessidades do padeiro brasileiro.</div>
+    </div>
+    <div class="value-card reveal d2">
+      <div class="value-num">03</div>
+      <div class="value-title">Parceria com o cliente</div>
+      <div class="value-text">Não vendemos equipamentos — construímos parcerias. Nosso suporte técnico especializado garante que você esteja sempre operando no máximo do seu potencial.</div>
+    </div>
+  </div>
+</div>
+
+<div class="mundo-section">
+  <div class="reveal">
+    <span class="section-label">Sinmag no mundo</span>
+    <h2>Presença <em>global,</em><br>atendimento local.</h2>
+    <div class="divider"></div>
+    <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.85;margin-bottom:2rem">
+      Com fabricação em Taiwan e rede de distribuição em mais de 80 países, a Sinmag combina escala global com conhecimento local. No Brasil, nossa equipe garante que cada cliente receba o suporte que merece.
+    </p>
+    <a href="contato.html" class="btn btn-gold">Fale com nossa equipe</a>
+  </div>
+  <div class="mundo-stats reveal d1">
+    <div class="mundo-stat">
+      <div class="mundo-stat-num">1978</div>
+      <div class="mundo-stat-label">Ano de fundação<br>em Taiwan</div>
+    </div>
+    <div class="mundo-stat">
+      <div class="mundo-stat-num">80+</div>
+      <div class="mundo-stat-label">Países com<br>presença Sinmag</div>
+    </div>
+    <div class="mundo-stat">
+      <div class="mundo-stat-num">100k+</div>
+      <div class="mundo-stat-label">Equipamentos em<br>operação no mundo</div>
+    </div>
+    <div class="mundo-stat">
+      <div class="mundo-stat-num">45+</div>
+      <div class="mundo-stat-label">Anos de experiência<br>em panificação</div>
+    </div>
+  </div>
+</div>
+
+<div data-footer></div>
+<script src="components.js"></script>
+</body>
+</html>

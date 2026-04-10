@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato | Sinmag Brasil — Solicitar Orçamento</title>
+  <meta name="description" content="Entre em contato com a Sinmag Brasil para orçamento de equipamentos. Equipe especializada para atender padarias e confeitarias em todo o Brasil.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-hero {
+      padding: calc(var(--nav-h) + 5rem) 3rem 5rem;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border2);
+    }
+    .contato-grid {
+      display: grid; grid-template-columns: 1fr 1.4fr;
+      gap: 0;
+      min-height: 600px;
+    }
+    .contato-left {
+      padding: 5rem 3rem;
+      border-right: 1px solid var(--border2);
+      background: var(--bg2);
+    }
+    .contato-right { padding: 5rem 3rem; }
+    .info-block { margin-bottom: 2.5rem; }
+    .info-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 0.5rem; }
+    .info-value { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+    .info-value a { color: var(--gold); transition: color 0.2s; }
+    .info-value a:hover { color: var(--gold-light); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .field { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 0.25rem; }
+    .field.full { grid-column: 1/-1; }
+    .field label { font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-dim); }
+    .field input, .field select, .field textarea {
+      background: var(--bg3); border: 1px solid var(--border2);
+      color: var(--text); font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem; font-weight: 300;
+      padding: 0.8rem 1rem; outline: none;
+      transition: border-color 0.2s; appearance: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold-dim); }
+    .field textarea { min-height: 120px; resize: vertical; }
+    .field select option { background: var(--bg3); }
+    .form-actions { margin-top: 1.25rem; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+    .form-note { font-size: 0.72rem; color: var(--text-dim); }
+    #form-status { font-size: 0.8rem; color: var(--gold); }
+    @media(max-width:960px){
+      .page-hero{padding:calc(var(--nav-h)+3rem) 1.5rem 3rem;}
+      .contato-grid{grid-template-columns:1fr;}
+      .contato-left{border-right:none;border-bottom:1px solid var(--border2);padding:4rem 1.5rem;}
+      .contato-right{padding:4rem 1.5rem;}
+      .form-grid{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+<div data-nav></div>
+
+<div class="page-hero">
+  <span class="section-label anim-1">Fale conosco</span>
+  <h1 class="anim-2">Estamos prontos<br>para <em>atendê-lo.</em></h1>
+  <div class="divider anim-3"></div>
+  <p class="anim-4" style="font-size:0.95rem;color:var(--text-muted);line-height:1.85;max-width:500px">
+    Nossa equipe especializada está pronta para ajudar você a encontrar o equipamento certo para sua padaria ou confeitaria.
+  </p>
+</div>
+
+<div class="contato-grid">
+  <div class="contato-left reveal">
+    <div class="info-block">
+      <div class="info-label">Atendimento comercial</div>
+      <div class="info-value">
+        <a href="mailto:contato@sinmag.com.br">contato@sinmag.com.br</a>
+      </div>
+    </div>
+    <div class="info-block">
+      <div class="info-label">WhatsApp / Telefone</div>
+      <div class="info-value">
+        <a href="https://wa.me/5511999999999" target="_blank">(11) 99999-9999</a>
+      </div>
+    </div>
+    <div class="info-block">
+      <div class="info-label">Assistência técnica</div>
+      <div class="info-value">
+        <a href="mailto:suporte@sinmag.com.br">suporte@sinmag.com.br</a><br>
+        <a href="https://wa.me/5511999999998" target="_blank">(11) 99999-9998</a>
+      </div>
+    </div>
+    <div class="info-block">
+      <div class="info-label">Endereço</div>
+      <div class="info-value">São Paulo, SP — Brasil<br>Atendimento nacional</div>
+    </div>
+    <div class="info-block">
+      <div class="info-label">Horário</div>
+      <div class="info-value">Segunda a sexta<br>8h às 18h</div>
+    </div>
+  </div>
+
+  <div class="contato-right reveal d1">
+    <span class="section-label" style="margin-bottom:1.5rem">Formulário de orçamento</span>
+    <form onsubmit="handleSubmit(event)">
+      <div class="form-grid">
+        <div class="field">
+          <label for="nome">Nome completo *</label>
+          <input type="text" id="nome" placeholder="Seu nome" required>
+        </div>
+        <div class="field">
+          <label for="empresa">Empresa / Padaria</label>
+          <input type="text" id="empresa" placeholder="Nome do estabelecimento">
+        </div>
+        <div class="field">
+          <label for="email">E-mail *</label>
+          <input type="email" id="email" placeholder="seu@email.com" required>
+        </div>
+        <div class="field">
+          <label for="tel">Telefone / WhatsApp</label>
+          <input type="tel" id="tel" placeholder="(11) 99999-9999">
+        </div>
+        <div class="field">
+          <label for="estado">Estado</label>
+          <select id="estado">
+            <option value="">Selecione o estado</option>
+            <option>São Paulo</option><option>Rio de Janeiro</option><option>Minas Gerais</option>
+            <option>Paraná</option><option>Rio Grande do Sul</option><option>Santa Catarina</option>
+            <option>Bahia</option><option>Pernambuco</option><option>Ceará</option>
+            <option>Goiás</option><option>Outro estado</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="produto">Produto de interesse</label>
+          <select id="produto">
+            <option value="">Selecione um produto</option>
+            <option>Amassadeiras</option>
+            <option>Fornos</option>
+            <option>Cilindros</option>
+            <option>Modeladoras</option>
+            <option>Câmaras de Fermentação</option>
+            <option>Batedeiras</option>
+            <option>Laminadoras</option>
+            <option>Divisoras e Acessórios</option>
+            <option>Linha completa / Projeto</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="producao">Volume de produção</label>
+          <select id="producao">
+            <option value="">Selecione seu porte</option>
+            <option>Pequena padaria (até 200kg/dia)</option>
+            <option>Média padaria (200–800kg/dia)</option>
+            <option>Grande padaria / Rede (800kg+/dia)</option>
+            <option>Indústria alimentícia</option>
+            <option>Ainda não sei / em planejamento</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" placeholder="Descreva sua necessidade, tipo de produto que fabrica ou qualquer dúvida..."></textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-gold">Enviar solicitação</button>
+        <p class="form-note">Respondemos em até 1 dia útil.</p>
+      </div>
+      <p id="form-status" style="margin-top:0.75rem"></p>
+    </form>
+  </div>
+</div>
+
+<div data-footer></div>
+<script src="components.js"></script>
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.btn-gold');
+  const status = document.getElementById('form-status');
+  btn.textContent = 'Enviando...'; btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = 'Mensagem enviada!';
+    status.textContent = '✓ Recebemos sua solicitação. Nossa equipe entrará em contato em breve!';
+    e.target.reset();
+    setTimeout(() => { btn.textContent = 'Enviar solicitação'; btn.disabled = false; status.textContent = ''; }, 5000);
+  }, 1200);
+}
+</script>
+</body>
+</html>
