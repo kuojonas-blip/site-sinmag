@@ -3,482 +3,340 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sinmag Brasil — Equipamentos Profissionais para Panificação</title>
-  <meta name="description" content="Sinmag Brasil — Amassadeiras, fornos, cilindros, modeladoras e câmaras de fermentação. Equipamentos profissionais para padarias e confeitarias em todo o Brasil.">
+  <title>Sinmag Brasil — Maior Fabricante de Equipamentos de Panificação da Ásia</title>
+  <meta name="description" content="Sinmag Brasil — Amassadeiras, fornos, laminadoras, batedeiras e câmaras. Maior fabricante de equipamentos de panificação da Ásia. Desde 2019 no Brasil.">
   <link rel="stylesheet" href="style.css">
   <style>
-    /* ── HERO ── */
-    #hero {
-      min-height: 100vh;
-      display: flex; flex-direction: column; justify-content: flex-end;
-      padding: 0 3rem 5rem;
-      position: relative; overflow: hidden;
-      padding-top: var(--nav-h);
+    #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 3rem 5rem;position:relative;overflow:hidden;}
+    .hero-slides{position:absolute;inset:0;z-index:0;}
+    .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;}
+    .hero-slide.active{opacity:1;}
+    .hero-slide video,.hero-slide img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
+    .hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(to right,rgba(8,6,4,0.88) 0%,rgba(8,6,4,0.58) 55%,rgba(8,6,4,0.28) 100%);}
+    .hero-overlay-bottom{position:absolute;bottom:0;left:0;right:0;z-index:1;height:45%;background:linear-gradient(to top,rgba(8,6,4,0.75) 0%,transparent 100%);}
+    .hero-content{position:relative;z-index:3;max-width:660px;}
+    .hero-tag{display:inline-flex;align-items:center;gap:0.75rem;font-size:0.65rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);border:1px solid var(--border);padding:0.3rem 0.9rem;margin-bottom:2rem;}
+    .hero-tag::before{content:'';width:20px;height:1px;background:var(--gold-dim);}
+    .hero-title{color:var(--text);margin-bottom:1.5rem;}
+    .hero-sub{font-size:0.95rem;color:var(--text-muted);line-height:1.85;max-width:460px;margin-bottom:2.5rem;}
+    .hero-actions{display:flex;gap:1rem;flex-wrap:wrap;}
+    .hero-slide-label{position:absolute;right:3rem;bottom:8rem;z-index:3;text-align:right;opacity:0;transition:opacity 0.5s;}
+    .hero-slide-label.visible{opacity:1;}
+    .slide-label-tag{font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:4px;}
+    .slide-label-name{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;color:var(--text);}
+    .hero-controls{position:absolute;bottom:3rem;right:3rem;z-index:3;display:flex;align-items:center;gap:1rem;}
+    .hero-dots{display:flex;gap:8px;align-items:center;}
+    .hero-dot{width:20px;height:9px;cursor:pointer;border:none;background:transparent;position:relative;padding:0;}
+    .hero-dot::after{content:'';position:absolute;top:4px;left:0;right:0;height:1px;background:rgba(201,169,110,0.3);transition:background 0.3s;}
+    .hero-dot.active::after{background:var(--gold);}
+    .hero-dot.active{width:36px;}
+    .hero-nav-btn{width:36px;height:36px;border:1px solid var(--border);background:rgba(15,13,11,0.5);color:var(--text-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.9rem;transition:border-color 0.2s,color 0.2s;}
+    .hero-nav-btn:hover{border-color:var(--gold-dim);color:var(--gold);}
+    .hero-progress{position:absolute;bottom:0;left:0;z-index:3;height:2px;background:var(--gold);width:0%;}
+    .scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:3;}
+    .scroll-hint span{font-size:0.58rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(201,169,110,0.35);}
+    .scroll-line{width:1px;height:36px;background:linear-gradient(to bottom,var(--gold-dim),transparent);animation:scrollPulse 2s ease-in-out infinite;}
+    .features-strip{background:var(--bg2);border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);display:grid;grid-template-columns:repeat(4,1fr);}
+    .feature-item{padding:2rem;border-right:1px solid var(--border2);display:flex;align-items:flex-start;gap:1rem;}
+    .feature-item:last-child{border-right:none;}
+    .feature-icon{width:36px;height:36px;flex-shrink:0;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;}
+    .feature-icon svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.5;}
+    .feature-text{display:flex;flex-direction:column;gap:3px;}
+    .feature-text strong{font-size:0.82rem;font-weight:500;color:var(--text);}
+    .feature-text span{font-size:0.75rem;color:var(--text-muted);}
+    #produtos{background:var(--bg);padding:7rem 3rem;}
+    .produtos-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.5rem;flex-wrap:wrap;gap:1rem;}
+    .products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border2);border:1px solid var(--border2);}
+    .product-card{background:var(--bg);padding:2rem 1.75rem;cursor:pointer;transition:background 0.2s;position:relative;overflow:hidden;text-decoration:none;display:block;}
+    .product-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 0.35s;}
+    .product-card:hover{background:var(--bg3);}
+    .product-card:hover::after{transform:scaleX(1);}
+    .product-num{font-size:0.6rem;letter-spacing:0.18em;color:var(--text-dim);margin-bottom:1.25rem;}
+    .product-icon{width:44px;height:44px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;transition:border-color 0.2s;}
+    .product-card:hover .product-icon{border-color:var(--gold-dim);}
+    .product-icon svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.5;}
+    .product-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:400;color:var(--text);margin-bottom:0.5rem;}
+    .product-desc{font-size:0.78rem;color:var(--text-muted);line-height:1.65;margin-bottom:0.75rem;}
+    .product-models{font-size:0.65rem;color:var(--gold-dim);margin-bottom:1rem;line-height:1.5;}
+    .product-cta{font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-dim);display:flex;align-items:center;gap:0.4rem;transition:color 0.2s;}
+    .product-cta::after{content:'→';transition:transform 0.2s;}
+    .product-card:hover .product-cta{color:var(--gold);}
+    .product-card:hover .product-cta::after{transform:translateX(5px);}
+    #sobre-strip{background:var(--bg2);display:grid;grid-template-columns:1fr 1fr;min-height:520px;}
+    .sobre-left{padding:6rem 4rem;border-right:1px solid var(--border2);display:flex;flex-direction:column;justify-content:center;}
+    .sobre-right{padding:5rem 3.5rem;display:flex;flex-direction:column;justify-content:center;}
+    .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border2);}
+    .stat-box{background:var(--bg2);padding:1.75rem;}
+    .stat-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--gold);line-height:1;margin-bottom:0.35rem;}
+    .stat-label{font-size:0.75rem;color:var(--text-muted);line-height:1.5;}
+    #porque{background:var(--bg);padding:7rem 3rem;}
+    .porque-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:3.5rem;}
+    .porque-item{padding:2.5rem;border:1px solid var(--border2);margin:-1px -1px 0 0;display:flex;gap:1.5rem;transition:background 0.2s;}
+    .porque-item:hover{background:var(--bg2);}
+    .porque-num{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:var(--gold-dim);line-height:1;flex-shrink:0;width:32px;}
+    .porque-text h4{font-size:0.95rem;font-weight:500;color:var(--text);margin-bottom:0.5rem;}
+    .porque-text p{font-size:0.8rem;color:var(--text-muted);line-height:1.7;}
+    #depoimentos{background:var(--bg2);padding:7rem 3rem;}
+    .dep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border2);margin-top:3.5rem;}
+    .dep-card{background:var(--bg2);padding:2.5rem 2rem;}
+    .dep-open{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:var(--gold-dim);line-height:0.8;display:block;margin-bottom:1rem;}
+    .dep-quote{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:300;font-style:italic;color:var(--text);line-height:1.65;margin-bottom:1.5rem;}
+    .dep-author{font-size:0.78rem;font-weight:500;color:var(--text-muted);}
+    .dep-source{font-size:0.68rem;color:var(--text-dim);margin-top:3px;}
+    #clientes{padding:3.5rem 3rem;border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);}
+    .clientes-label{font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--text-dim);text-align:center;margin-bottom:2rem;}
+    .clientes-logos{display:flex;gap:2.5rem;align-items:center;justify-content:center;flex-wrap:wrap;}
+    .cliente-nome{font-size:0.75rem;letter-spacing:0.1em;color:var(--text-dim);text-transform:uppercase;font-weight:500;transition:color 0.2s;}
+    .cliente-nome:hover{color:var(--gold-dim);}
+    #cta-banner{background:var(--gold-faint);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:5rem 3rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.5rem;}
+    #cta-banner h2{color:var(--text);}
+    #cta-banner p{font-size:0.9rem;color:var(--text-muted);max-width:480px;}
+    @media(max-width:960px){
+      #hero{padding:6rem 1.5rem 5rem;}
+      .hero-slide-label{display:none;}
+      .hero-controls{right:1.5rem;bottom:2rem;}
+      .features-strip{grid-template-columns:1fr 1fr;}
+      .feature-item{border-bottom:1px solid var(--border2);}
+      #produtos{padding:5rem 1.5rem;}
+      .products-grid{grid-template-columns:1fr 1fr;}
+      #sobre-strip{grid-template-columns:1fr;}
+      .sobre-left{border-right:none;border-bottom:1px solid var(--border2);padding:4rem 1.5rem;}
+      .sobre-right{padding:4rem 1.5rem;}
+      #porque{padding:5rem 1.5rem;}
+      .porque-grid{grid-template-columns:1fr;}
+      #depoimentos{padding:5rem 1.5rem;}
+      .dep-grid{grid-template-columns:1fr;}
+      #clientes{padding:3rem 1.5rem;}
     }
-    .hero-bg {
-      position: absolute; inset: 0;
-      background:
-        radial-gradient(ellipse 55% 70% at 72% 38%, #2e1f0e 0%, transparent 65%),
-        radial-gradient(ellipse 35% 55% at 18% 75%, #1a120a 0%, transparent 55%),
-        var(--bg);
-    }
-    .hero-grid {
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(201,169,110,0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(201,169,110,0.035) 1px, transparent 1px);
-      background-size: 72px 72px;
-      mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 20%, transparent 75%);
-    }
-    .hero-content { position: relative; z-index: 2; max-width: 680px; }
-    .hero-tag {
-      display: inline-flex; align-items: center; gap: 0.75rem;
-      font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase;
-      color: var(--gold); border: 1px solid var(--border);
-      padding: 0.3rem 0.9rem; margin-bottom: 2rem;
-    }
-    .hero-tag::before { content: ''; width: 20px; height: 1px; background: var(--gold-dim); }
-    .hero-title { color: var(--text); margin-bottom: 1.5rem; }
-    .hero-sub {
-      font-size: 0.95rem; color: var(--text-muted); line-height: 1.85;
-      max-width: 460px; margin-bottom: 2.5rem;
-    }
-    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
-    .hero-badge {
-      position: absolute; right: 3rem; top: 50%; transform: translateY(-50%);
-      width: 120px; height: 120px; border-radius: 50%;
-      border: 1px solid var(--border);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; z-index: 2;
-    }
-    .hero-badge strong {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.2rem; font-weight: 300; color: var(--gold); line-height: 1;
-    }
-    .hero-badge span { font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); line-height: 1.7; }
-    .hero-badge-ring {
-      position: absolute; right: calc(3rem - 16px); top: calc(50% - 76px);
-      width: 152px; height: 152px; border-radius: 50%;
-      border: 1px solid rgba(201,169,110,0.06); pointer-events: none;
-    }
-    .scroll-hint {
-      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
-      display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 2;
-    }
-    .scroll-hint span { font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-dim); }
-    .scroll-line { width: 1px; height: 36px; background: linear-gradient(to bottom, var(--gold-dim), transparent); animation: scrollPulse 2s ease-in-out infinite; }
-
-    /* ── FEATURES STRIP ── */
-    .features-strip {
-      background: var(--bg2);
-      border-top: 1px solid var(--border2);
-      border-bottom: 1px solid var(--border2);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-    }
-    .feature-item {
-      padding: 2rem;
-      border-right: 1px solid var(--border2);
-      display: flex; align-items: flex-start; gap: 1rem;
-    }
-    .feature-item:last-child { border-right: none; }
-    .feature-icon {
-      width: 36px; height: 36px; flex-shrink: 0;
-      border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-    }
-    .feature-icon svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
-    .feature-text { display: flex; flex-direction: column; gap: 3px; }
-    .feature-text strong { font-size: 0.82rem; font-weight: 500; color: var(--text); }
-    .feature-text span { font-size: 0.75rem; color: var(--text-muted); }
-
-    /* ── PRODUTOS ── */
-    #produtos { background: var(--bg); }
-    .produtos-header {
-      display: flex; justify-content: space-between; align-items: flex-end;
-      margin-bottom: 3.5rem; flex-wrap: wrap; gap: 1rem;
-    }
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1px;
-      background: var(--border2);
-      border: 1px solid var(--border2);
-    }
-    .product-card {
-      background: var(--bg);
-      padding: 2rem 1.75rem;
-      cursor: pointer;
-      transition: background 0.2s;
-      position: relative; overflow: hidden;
-      text-decoration: none; display: block;
-    }
-    .product-card::after {
-      content: '';
-      position: absolute; bottom: 0; left: 0; right: 0;
-      height: 1px; background: var(--gold);
-      transform: scaleX(0); transform-origin: left;
-      transition: transform 0.35s;
-    }
-    .product-card:hover { background: var(--bg3); }
-    .product-card:hover::after { transform: scaleX(1); }
-    .product-num { font-size: 0.6rem; letter-spacing: 0.18em; color: var(--text-dim); margin-bottom: 1.25rem; }
-    .product-icon {
-      width: 44px; height: 44px;
-      border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 1.25rem;
-      transition: border-color 0.2s;
-    }
-    .product-card:hover .product-icon { border-color: var(--gold-dim); }
-    .product-icon svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
-    .product-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.2rem; font-weight: 400; color: var(--text);
-      margin-bottom: 0.5rem;
-    }
-    .product-desc { font-size: 0.78rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 1.25rem; }
-    .product-cta {
-      font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--text-dim); display: flex; align-items: center; gap: 0.4rem;
-      transition: color 0.2s;
-    }
-    .product-cta::after { content: '→'; transition: transform 0.2s; }
-    .product-card:hover .product-cta { color: var(--gold); }
-    .product-card:hover .product-cta::after { transform: translateX(5px); }
-
-    /* ── SOBRE STRIP ── */
-    #sobre-strip {
-      background: var(--bg2);
-      display: grid; grid-template-columns: 1fr 1fr;
-      min-height: 560px;
-    }
-    .sobre-left {
-      padding: 6rem 4rem;
-      border-right: 1px solid var(--border2);
-      display: flex; flex-direction: column; justify-content: center;
-    }
-    .sobre-right {
-      padding: 6rem 4rem;
-      display: flex; flex-direction: column; justify-content: center;
-    }
-    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border2); }
-    .stat-box {
-      background: var(--bg2);
-      padding: 2rem;
-    }
-    .stat-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 3rem; font-weight: 300; color: var(--gold); line-height: 1;
-      margin-bottom: 0.4rem;
-    }
-    .stat-label { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
-
-    /* ── TECH SECTION ── */
-    #tecnologia {
-      background: var(--bg);
-      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
-    }
-    .tech-left { padding: 7rem 4rem; display: flex; flex-direction: column; justify-content: center; }
-    .tech-right {
-      background: var(--bg3);
-      border-left: 1px solid var(--border2);
-      padding: 5rem 3rem;
-      display: flex; flex-direction: column; gap: 2rem; justify-content: center;
-    }
-    .tech-item { display: flex; gap: 1.25rem; align-items: flex-start; }
-    .tech-item-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.8rem; font-weight: 300; color: var(--gold-dim); line-height: 1; flex-shrink: 0;
-    }
-    .tech-item-text h4 {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.9rem; font-weight: 500; color: var(--text); margin-bottom: 0.35rem;
-    }
-    .tech-item-text p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.65; }
-
-    /* ── CTA BANNER ── */
-    #cta-banner {
-      background: var(--gold-faint);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 5rem 3rem;
-      text-align: center;
-      display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
-    }
-    #cta-banner h2 { color: var(--text); }
-    #cta-banner p { font-size: 0.9rem; color: var(--text-muted); max-width: 480px; }
-    .cta-buttons { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 0.5rem; }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 960px) {
-      #hero { padding: 6rem 1.5rem 4rem; }
-      .hero-badge, .hero-badge-ring { display: none; }
-      .features-strip { grid-template-columns: 1fr 1fr; }
-      .feature-item { border-bottom: 1px solid var(--border2); }
-      .products-grid { grid-template-columns: 1fr 1fr; }
-      #sobre-strip { grid-template-columns: 1fr; }
-      .sobre-left { border-right: none; border-bottom: 1px solid var(--border2); padding: 4rem 1.5rem; }
-      .sobre-right { padding: 4rem 1.5rem; }
-      #tecnologia { grid-template-columns: 1fr; }
-      .tech-left { padding: 5rem 1.5rem 3rem; }
-      .tech-right { border-left: none; border-top: 1px solid var(--border2); padding: 3rem 1.5rem; }
-    }
-    @media (max-width: 600px) {
-      .products-grid { grid-template-columns: 1fr; }
-      .features-strip { grid-template-columns: 1fr; }
-      .stats-grid { grid-template-columns: 1fr; }
-    }
+    @media(max-width:600px){.products-grid{grid-template-columns:1fr;}.features-strip{grid-template-columns:1fr;}.stats-grid{grid-template-columns:1fr;}}
   </style>
 </head>
 <body>
-
 <div data-nav></div>
 
-<!-- HERO -->
 <section id="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-grid"></div>
+  <div class="hero-slides">
+    <div class="hero-slide active" data-label-tag="Linha Sinmag" data-label-name="Amassadeiras Espiral">
+      <video autoplay muted loop playsinline preload="auto"><source src="media/amassadeiras_hero.mp4" type="video/mp4"></video>
+    </div>
+    <div class="hero-slide" data-label-tag="Alta performance" data-label-name="SM2 — Linha Espiral">
+      <img src="media/amassadeiras.png" alt="Amassadeiras Sinmag Brasil" loading="lazy">
+    </div>
+    <div class="hero-slide" data-label-tag="Linha Sinmag" data-label-name="Laminadoras Profissionais">
+      <video muted loop playsinline preload="none"><source src="media/laminadoras_hero.mp4" type="video/mp4"></video>
+    </div>
+    <div class="hero-slide" data-label-tag="Showroom Sinmag" data-label-name="Linha Completa de Equipamentos">
+      <video muted loop playsinline preload="none"><source src="media/produtos1_hero.mp4" type="video/mp4"></video>
+    </div>
+    <div class="hero-slide" data-label-tag="Tecnologia & Inovação" data-label-name="Equipamentos Profissionais">
+      <video muted loop playsinline preload="none"><source src="media/produtos2_hero.mp4" type="video/mp4"></video>
+    </div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-overlay-bottom"></div>
   <div class="hero-content">
-    <div class="hero-tag anim-1">Desde 1978 · Presente em 80+ países</div>
-    <h1 class="hero-title anim-2">
-      Precisão que<br>transforma massa<br>em <em>excelência.</em>
-    </h1>
-    <p class="hero-sub anim-3">
-      A Sinmag Brasil oferece a linha completa de equipamentos profissionais para panificação e confeitaria — com tecnologia de padrão internacional e suporte técnico especializado em todo o Brasil.
-    </p>
+    <div class="hero-tag anim-1">Maior fabricante de panificação da Ásia · Desde 2019 no Brasil</div>
+    <h1 class="hero-title anim-2">Tecnologia que<br>eleva sua <em>produção</em><br>a outro nível.</h1>
+    <p class="hero-sub anim-3">A Sinmag Brasil traz ao mercado brasileiro a tecnologia do maior fabricante de equipamentos de panificação da Ásia — com atendimento consultivo especializado em todo o território nacional.</p>
     <div class="hero-actions anim-4">
       <a href="#produtos" class="btn btn-gold">Ver equipamentos</a>
-      <a href="contato.html" class="btn btn-outline">Solicitar orçamento</a>
+      <a href="contato" class="btn btn-outline">Solicitar orçamento</a>
     </div>
   </div>
-  <div class="hero-badge-ring"></div>
-  <div class="hero-badge">
-    <strong>80+</strong>
-    <span>países com<br>Sinmag</span>
+  <div class="hero-slide-label visible" id="slide-label">
+    <div class="slide-label-tag" id="slide-label-tag">Linha Sinmag</div>
+    <div class="slide-label-name" id="slide-label-name">Amassadeiras Espiral</div>
   </div>
-  <div class="scroll-hint">
-    <span>Explorar</span>
-    <div class="scroll-line"></div>
+  <div class="hero-controls">
+    <button class="hero-nav-btn" onclick="heroNav(-1)">&#8592;</button>
+    <div class="hero-dots" id="hero-dots"></div>
+    <button class="hero-nav-btn" onclick="heroNav(1)">&#8594;</button>
   </div>
+  <div class="hero-progress" id="hero-progress"></div>
+  <div class="scroll-hint"><span>Explorar</span><div class="scroll-line"></div></div>
 </section>
 
-<!-- FEATURES STRIP -->
 <div class="features-strip">
-  <div class="feature-item reveal">
-    <div class="feature-icon">
-      <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-    </div>
-    <div class="feature-text">
-      <strong>Garantia e confiabilidade</strong>
-      <span>Peças em estoque e assistência rápida</span>
-    </div>
-  </div>
-  <div class="feature-item reveal d1">
-    <div class="feature-icon">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-    </div>
-    <div class="feature-text">
-      <strong>Entrega em todo o Brasil</strong>
-      <span>Logística nacional com suporte local</span>
-    </div>
-  </div>
-  <div class="feature-item reveal d2">
-    <div class="feature-icon">
-      <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.9 13.5 19.79 19.79 0 01.86 4.88 2 2 0 012.83 3h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7.09 10.9a16 16 0 006 6l.99-.99a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 18.18v-.07l.01-1.19z"/></svg>
-    </div>
-    <div class="feature-text">
-      <strong>Suporte técnico especializado</strong>
-      <span>Equipe treinada pela Sinmag Taiwan</span>
-    </div>
-  </div>
-  <div class="feature-item reveal d3">
-    <div class="feature-icon">
-      <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-    </div>
-    <div class="feature-text">
-      <strong>Alta performance</strong>
-      <span>Tecnologia para pequenas e grandes produções</span>
-    </div>
-  </div>
+  <div class="feature-item reveal"><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="feature-text"><strong>NR-12 · ISO 9001 · SA8000</strong><span>Certificações internacionais</span></div></div>
+  <div class="feature-item reveal d1"><div class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="feature-text"><strong>Atendimento nacional</strong><span>Suporte em todo o Brasil</span></div></div>
+  <div class="feature-item reveal d2"><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><div class="feature-text"><strong>Atendimento consultivo</strong><span>Equipe especializada para sua operação</span></div></div>
+  <div class="feature-item reveal d3"><div class="feature-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="feature-text"><strong>USD 140M em negócios</strong><span>Grupo com 1.200+ funcionários globais</span></div></div>
 </div>
 
-<!-- PRODUTOS -->
 <section id="produtos">
   <div class="produtos-header reveal">
-    <div>
-      <span class="section-label">Linha completa de equipamentos</span>
-      <h2>Nossos <em>produtos</em></h2>
-    </div>
-    <a href="contato.html" class="btn btn-outline">Solicitar catálogo</a>
+    <div><span class="section-label">Linha completa de equipamentos</span><h2>Nossos <em>produtos</em></h2></div>
+    <a href="contato" class="btn btn-outline">Solicitar catálogo</a>
   </div>
   <div class="products-grid">
-    <a href="produtos/amassadeiras.html" class="product-card reveal">
+    <a href="produtos/amassadeiras" class="product-card reveal">
       <div class="product-num">01</div>
-      <div class="product-icon">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 3"/><path d="M12 4v1M12 19v1M4 12H3M21 12h-1"/></svg>
-      </div>
+      <div class="product-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 3"/><path d="M12 4v1M12 19v1M4 12H3M21 12h-1"/></svg></div>
       <div class="product-name">Amassadeiras</div>
-      <div class="product-desc">Espirais e de braço para massas leves e pesadas. Alta durabilidade e rendimento profissional.</div>
+      <div class="product-desc">Espiral, basculante e tuffante para todos os volumes de produção.</div>
+      <div class="product-models">SM2-08E · SM2-25T · SM2-50T · SM2-100T · SM2-200 · DMI-16 · DMI-30</div>
       <span class="product-cta">Ver linha</span>
     </a>
-    <a href="produtos/fornos.html" class="product-card reveal d1">
+    <a href="produtos/fornos" class="product-card reveal d1">
       <div class="product-num">02</div>
-      <div class="product-icon">
-        <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M7 7V5a2 2 0 014 0v2M13 7V5a2 2 0 014 0v2M6 15h12M6 18h8"/></svg>
-      </div>
+      <div class="product-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M7 7V5a2 2 0 014 0v2M13 7V5a2 2 0 014 0v2"/></svg></div>
       <div class="product-name">Fornos</div>
-      <div class="product-desc">Lastro, convecção e rotativos para pão artesanal e produção industrial em escala.</div>
+      <div class="product-desc">Convecção, lastro e rotativos para pão artesanal e produção industrial.</div>
+      <div class="product-models">SM-705EE · SM-710EE · MB2-621 · F1 · F2 · SV1 · SV2 · RV1 · SE-941</div>
       <span class="product-cta">Ver linha</span>
     </a>
-    <a href="produtos/cilindros.html" class="product-card reveal d2">
+    <a href="produtos/batedeiras" class="product-card reveal d2">
       <div class="product-num">03</div>
-      <div class="product-icon">
-        <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
-      </div>
-      <div class="product-name">Cilindros</div>
-      <div class="product-desc">Laminação precisa de massas com regulagem micrométrica de espessura.</div>
-      <span class="product-cta">Ver linha</span>
-    </a>
-    <a href="produtos/modeladoras.html" class="product-card reveal d3">
-      <div class="product-num">04</div>
-      <div class="product-icon">
-        <svg viewBox="0 0 24 24"><path d="M4 12h16M4 8l4 4-4 4M20 8l-4 4 4 4"/></svg>
-      </div>
-      <div class="product-name">Modeladoras</div>
-      <div class="product-desc">Modelagem uniforme de pães franceses e baguetes com alta velocidade.</div>
-      <span class="product-cta">Ver linha</span>
-    </a>
-    <a href="produtos/camaras.html" class="product-card reveal">
-      <div class="product-num">05</div>
-      <div class="product-icon">
-        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>
-      </div>
-      <div class="product-name">Câmaras de Fermentação</div>
-      <div class="product-desc">Controle preciso de temperatura e umidade para fermentação e retardo de massas.</div>
-      <span class="product-cta">Ver linha</span>
-    </a>
-    <a href="produtos/batedeiras.html" class="product-card reveal d1">
-      <div class="product-num">06</div>
-      <div class="product-icon">
-        <svg viewBox="0 0 24 24"><path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z"/></svg>
-      </div>
+      <div class="product-icon"><svg viewBox="0 0 24 24"><path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z"/></svg></div>
       <div class="product-name">Batedeiras</div>
-      <div class="product-desc">Planetárias para confeitaria, com múltiplos volumes e velocidades variáveis.</div>
+      <div class="product-desc">Planetárias de bancada e piso para confeitaria e panificação.</div>
+      <div class="product-models">J7 · SM-201S · SM-401S · SM-60L · SM-BX20 · SM-BX40 · SM-BX60 · SM-BX80</div>
       <span class="product-cta">Ver linha</span>
     </a>
-    <a href="produtos/laminadoras.html" class="product-card reveal d2">
-      <div class="product-num">07</div>
-      <div class="product-icon">
-        <svg viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="1"/><path d="M6 8V6M18 8V6M6 16v2M18 16v2"/></svg>
-      </div>
+    <a href="produtos/laminadoras" class="product-card reveal d3">
+      <div class="product-num">04</div>
+      <div class="product-icon"><svg viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="1"/><path d="M6 8V6M18 8V6M6 16v2M18 16v2"/></svg></div>
       <div class="product-name">Laminadoras</div>
-      <div class="product-desc">Automáticas para massas folhadas, croissants e pastelaria fina.</div>
+      <div class="product-desc">Mesa, piso e automáticas para folhados, croissants e pastelaria.</div>
+      <div class="product-models">SM-520S · SM-520F · SM-630C · SM-630E · SM-370A</div>
       <span class="product-cta">Ver linha</span>
     </a>
-    <a href="produtos/outros.html" class="product-card reveal d3">
+    <a href="produtos/camaras" class="product-card reveal">
+      <div class="product-num">05</div>
+      <div class="product-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg></div>
+      <div class="product-name">Câmaras de Fermentação</div>
+      <div class="product-desc">Fermentadoras e câmaras climáticas com controle preciso de temperatura e umidade.</div>
+      <div class="product-models">SM-716 · SM-716F · DC-2R · DC-4R · DC-6R · DC-8R · DC-36SA</div>
+      <span class="product-cta">Ver linha</span>
+    </a>
+    <a href="produtos/cilindros" class="product-card reveal d1">
+      <div class="product-num">06</div>
+      <div class="product-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg></div>
+      <div class="product-name">Cilindros</div>
+      <div class="product-desc">Laminação precisa com regulagem micrométrica de espessura.</div>
+      <div class="product-models">YMZD-600 · Cilindro Automático</div>
+      <span class="product-cta">Ver linha</span>
+    </a>
+    <a href="produtos/modeladoras" class="product-card reveal d2">
+      <div class="product-num">07</div>
+      <div class="product-icon"><svg viewBox="0 0 24 24"><path d="M4 12h16M4 8l4 4-4 4M20 8l-4 4 4 4"/></svg></div>
+      <div class="product-name">Modeladoras</div>
+      <div class="product-desc">Modelagem uniforme de pães franceses e baguetes em alta velocidade.</div>
+      <div class="product-models">SM2-380 · Modeladoras automáticas</div>
+      <span class="product-cta">Ver linha</span>
+    </a>
+    <a href="produtos/outros" class="product-card reveal d3">
       <div class="product-num">08</div>
-      <div class="product-icon">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M2 12h4M18 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
-      </div>
-      <div class="product-name">Divisoras e Acessórios</div>
-      <div class="product-desc">Pesadeiras, divisoras, cortadoras e acessórios para toda a linha de produção.</div>
+      <div class="product-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M2 12h4M18 12h4"/></svg></div>
+      <div class="product-name">Divisoras e Outros</div>
+      <div class="product-desc">Divisoras boleadoras, automáticas, hidráulicas, fatiadeiras e resfriadores.</div>
+      <div class="product-models">SM-330 · SM-430 · SM-936 · PC-16 · SMC-180 · QM-210</div>
       <span class="product-cta">Ver linha</span>
     </a>
   </div>
 </section>
 
-<!-- SOBRE STRIP -->
 <div id="sobre-strip">
   <div class="sobre-left reveal">
     <span class="section-label">Quem somos</span>
-    <h2>Tecnologia que <em>respeita</em> o artesão.</h2>
+    <h2>Maior fabricante<br>de panificação<br>da <em>Ásia.</em></h2>
     <div class="divider"></div>
-    <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.85;margin-bottom:1.25rem">
-      A Sinmag é uma das maiores fabricantes mundiais de equipamentos para panificação, com origem em Taiwan e presença em mais de 80 países. A Sinmag Brasil representa essa tradição com suporte local, peças em estoque e assistência técnica especializada.
-    </p>
-    <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.85;margin-bottom:2rem">
-      Atendemos desde padarias artesanais até grandes indústrias alimentícias — com equipamentos dimensionados para cada realidade de produção.
-    </p>
-    <a href="sobre.html" class="btn btn-outline">Conhecer a Sinmag</a>
+    <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.85;margin-bottom:1.25rem">Na Sinmag, somos movidos pela excelência na arte da panificação. Com sólida experiência no mercado global, desenvolvemos equipamentos de alta performance para panificação, confeitaria e food service.</p>
+    <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.85;margin-bottom:2rem">Nossa missão é potencializar a produção dos nossos clientes por meio de tecnologia, eficiência operacional e padronização, sem abrir mão da qualidade e da tradição.</p>
+    <a href="sobre" class="btn btn-outline">Nossa história</a>
   </div>
   <div class="sobre-right reveal d1">
     <div class="stats-grid">
-      <div class="stat-box">
-        <div class="stat-num">80+</div>
-        <div class="stat-label">países onde a<br>Sinmag está presente</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num">45+</div>
-        <div class="stat-label">anos fabricando<br>equipamentos de panificação</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num">100k+</div>
-        <div class="stat-label">equipamentos em<br>operação no mundo</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num">100%</div>
-        <div class="stat-label">suporte técnico<br>local no Brasil</div>
-      </div>
+      <div class="stat-box"><div class="stat-num">1983</div><div class="stat-label">Fundação em Taiwan<br>40+ anos de experiência</div></div>
+      <div class="stat-box"><div class="stat-num">USD 140M</div><div class="stat-label">Volume de negócios<br>Grupo consolidado globalmente</div></div>
+      <div class="stat-box"><div class="stat-num">1.200+</div><div class="stat-label">Funcionários<br>Fábricas em Taiwan e China</div></div>
+      <div class="stat-box"><div class="stat-num">6</div><div class="stat-label">Subsidiárias no mundo<br>Taiwan · China · EUA · Malásia · Tailândia · Índia</div></div>
     </div>
   </div>
 </div>
 
-<!-- TECNOLOGIA -->
-<div id="tecnologia">
-  <div class="tech-left reveal">
-    <span class="section-label">Por que Sinmag</span>
-    <h2>Inovação que<br>você <em>sente</em><br>em cada fornada.</h2>
-    <div class="divider"></div>
-    <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.85;margin-bottom:2rem">
-      Cada equipamento Sinmag é projetado para entregar performance consistente — independente do volume de produção ou do tipo de produto.
-    </p>
-    <a href="contato.html" class="btn btn-gold">Falar com representante</a>
+<section id="porque">
+  <span class="section-label reveal">Por que a Sinmag</span>
+  <h2 class="reveal">Os <em>4 pilares</em><br>que nos definem.</h2>
+  <div class="porque-grid">
+    <div class="porque-item reveal"><div class="porque-num">T</div><div class="porque-text"><h4>Tecnologia e Performance Profissional</h4><p>Equipamentos projetados para alta produtividade, assegurando padronização, eficiência e excelência em cada etapa da produção.</p></div></div>
+    <div class="porque-item reveal d1"><div class="porque-num">S</div><div class="porque-text"><h4>Suporte Técnico e Pós-Venda Especializado</h4><p>Atendimento ágil, próximo e consultivo, com equipe qualificada para garantir a continuidade e segurança da sua operação.</p></div></div>
+    <div class="porque-item reveal"><div class="porque-num">Q</div><div class="porque-text"><h4>Qualidade e Certificações Internacionais</h4><p>Desenvolvidos sob rigorosos padrões globais: NR-12, ISO 9001, ISO 14001 e SA8000 — confiabilidade e durabilidade garantidas.</p></div></div>
+    <div class="porque-item reveal d1"><div class="porque-num">P</div><div class="porque-text"><h4>Presença Global e Solidez de Marca</h4><p>Parte de um grupo consolidado internacionalmente, com atuação em diversos países e histórico consistente de inovação no setor.</p></div></div>
   </div>
-  <div class="tech-right reveal d1">
-    <div class="tech-item">
-      <div class="tech-item-num">01</div>
-      <div class="tech-item-text">
-        <h4>Construção robusta</h4>
-        <p>Estrutura em aço inox de alta espessura para máxima durabilidade em ambientes de produção intensa.</p>
-      </div>
+</section>
+
+<section id="depoimentos">
+  <span class="section-label reveal">Clientes que confiam</span>
+  <h2 class="reveal">Quem usa,<br><em>aprova.</em></h2>
+  <div class="dep-grid">
+    <div class="dep-card reveal">
+      <span class="dep-open">"</span>
+      <div class="dep-quote">Já trabalhei com várias marcas durante 16 anos de profissão mas nunca tive uma experiência dessa. Máquina silenciosa e desenvolve a massa muito rápido. Produto de altíssima qualidade.</div>
+      <div class="dep-author">Alexandre Soares</div><div class="dep-source">Google Reviews</div>
     </div>
-    <div class="tech-item">
-      <div class="tech-item-num">02</div>
-      <div class="tech-item-text">
-        <h4>Controles precisos</h4>
-        <p>Painéis intuitivos que permitem ajuste fino de temperatura, tempo e velocidade em cada operação.</p>
-      </div>
+    <div class="dep-card reveal d1">
+      <span class="dep-open">"</span>
+      <div class="dep-quote">O atendimento da Juliana foi impecável! O que mais me surpreendeu foi a agilidade do serviço — arrumaram minha batedeira na hora, bem na minha frente! Atendimento excepcional!</div>
+      <div class="dep-author">Mari Lourenção</div><div class="dep-source">Google Reviews</div>
     </div>
-    <div class="tech-item">
-      <div class="tech-item-num">03</div>
-      <div class="tech-item-text">
-        <h4>Eficiência energética</h4>
-        <p>Sistemas projetados para reduzir consumo sem abrir mão de desempenho — para padarias de qualquer porte.</p>
-      </div>
+    <div class="dep-card reveal d2">
+      <span class="dep-open">"</span>
+      <div class="dep-quote">Eu sem experiência alguma em batedeiras, encontrei alguém que foi como um amigo — me atendeu com todo cuidado, respondeu todas as minhas dúvidas. Estou muito satisfeita com a minha compra!</div>
+      <div class="dep-author">raqueloliveirapadaria</div><div class="dep-source">Google Reviews</div>
     </div>
-    <div class="tech-item">
-      <div class="tech-item-num">04</div>
-      <div class="tech-item-text">
-        <h4>Peças e manutenção</h4>
-        <p>Estoque de peças no Brasil e rede de técnicos autorizados para mínimo tempo de parada.</p>
-      </div>
-    </div>
+  </div>
+</section>
+
+<div id="clientes">
+  <div class="clientes-label">Parceiros e clientes que confiam na Sinmag</div>
+  <div class="clientes-logos">
+    <span class="cliente-nome">Le Cordon Bleu</span>
+    <span class="cliente-nome">Madero</span>
+    <span class="cliente-nome">Diego Lozano</span>
+    <span class="cliente-nome">Pão de Açúcar</span>
+    <span class="cliente-nome">We Coffee</span>
+    <span class="cliente-nome">Padoca do Alex</span>
+    <span class="cliente-nome">Sodiê Doces</span>
+    <span class="cliente-nome">Escola de Confeitaria</span>
+    <span class="cliente-nome">Sanneng</span>
   </div>
 </div>
 
-<!-- CTA BANNER -->
 <div id="cta-banner" class="reveal">
   <span class="section-label">Pronto para começar?</span>
-  <h2>Encontre o equipamento<br>certo para sua <em>padaria</em>.</h2>
-  <p>Nossa equipe técnica ajuda você a escolher a solução ideal para o seu volume de produção e tipo de produto.</p>
-  <div class="cta-buttons">
-    <a href="contato.html" class="btn btn-gold">Solicitar orçamento</a>
-    <a href="assistencia.html" class="btn btn-outline">Assistência técnica</a>
+  <h2>Encontre o equipamento<br>certo para a sua <em>produção.</em></h2>
+  <p>Nossa equipe consultiva ajuda você a escolher a solução ideal — do pequeno artesanal à linha industrial.</p>
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:0.5rem">
+    <a href="contato" class="btn btn-gold">Solicitar orçamento</a>
+    <a href="assistencia" class="btn btn-outline">Assistência técnica</a>
   </div>
 </div>
 
 <div data-footer></div>
 <script src="components.js"></script>
+<script>
+const slides=document.querySelectorAll('.hero-slide');
+const dotsEl=document.getElementById('hero-dots');
+const progressBar=document.getElementById('hero-progress');
+const labelTag=document.getElementById('slide-label-tag');
+const labelName=document.getElementById('slide-label-name');
+const slideLabel=document.getElementById('slide-label');
+const DURATION=6000;
+let current=0,timer,progressTimer,progressStart,progressVal=0,paused=false;
+slides.forEach((_,i)=>{const d=document.createElement('button');d.className='hero-dot'+(i===0?' active':'');d.setAttribute('aria-label','Slide '+(i+1));d.onclick=()=>goTo(i);dotsEl.appendChild(d);});
+function updateDots(){document.querySelectorAll('.hero-dot').forEach((d,i)=>d.classList.toggle('active',i===current));}
+function updateLabel(){const s=slides[current];slideLabel.classList.remove('visible');setTimeout(()=>{labelTag.textContent=s.dataset.labelTag||'';labelName.textContent=s.dataset.labelName||'';slideLabel.classList.add('visible');},350);}
+function playVid(){const v=slides[current].querySelector('video');if(v){v.currentTime=0;v.play().catch(()=>{});}}
+function goTo(idx){const pv=slides[current].querySelector('video');if(pv)pv.pause();slides[current].classList.remove('active');current=(idx+slides.length)%slides.length;slides[current].classList.add('active');playVid();updateDots();updateLabel();resetProgress();}
+function heroNav(dir){goTo(current+dir);}
+function resetProgress(){clearInterval(progressTimer);clearTimeout(timer);progressVal=0;progressBar.style.transition='none';progressBar.style.width='0%';if(paused)return;progressStart=Date.now();progressTimer=setInterval(()=>{const el=Date.now()-progressStart;progressVal=Math.min((el/DURATION)*100,100);progressBar.style.transition='width 0.1s linear';progressBar.style.width=progressVal+'%';},80);timer=setTimeout(()=>goTo(current+1),DURATION);}
+document.getElementById('hero').addEventListener('mouseenter',()=>{paused=true;clearInterval(progressTimer);clearTimeout(timer);});
+document.getElementById('hero').addEventListener('mouseleave',()=>{paused=false;progressStart=Date.now()-(progressVal/100*DURATION);resetProgress();});
+let tx=0;
+document.getElementById('hero').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+document.getElementById('hero').addEventListener('touchend',e=>{const d=tx-e.changedTouches[0].clientX;if(Math.abs(d)>50)goTo(current+(d>0?1:-1));},{passive:true});
+playVid();resetProgress();
+</script>
 </body>
 </html>

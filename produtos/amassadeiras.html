@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amassadeiras Profissionais | Sinmag Brasil</title>
+  <meta name="description" content="Amassadeiras espirais e de braço Sinmag. Alta durabilidade e performance para padarias e confeitarias de todos os portes.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .prod-hero {
+      padding: calc(var(--nav-h) + 5rem) 3rem 5rem;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border2);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: end;
+    }
+    .prod-hero-right {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+      background: var(--border2); align-self: end;
+    }
+    .prod-stat { background: var(--bg2); padding: 1.5rem; }
+    .prod-stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; color: var(--gold); }
+    .prod-stat-label { font-size: 0.75rem; color: var(--text-muted); }
+    .modelos-section { padding: 7rem 3rem; }
+    .modelos-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border2); margin-top: 3rem; }
+    .modelo-card {
+      background: var(--bg); padding: 2.5rem 2rem;
+      position: relative; overflow: hidden;
+      transition: background 0.2s;
+    }
+    .modelo-card::after { content: ''; position: absolute; bottom:0;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 0.35s; }
+    .modelo-card:hover { background: var(--bg3); }
+    .modelo-card:hover::after { transform: scaleX(1); }
+    .modelo-badge { display: inline-block; font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 3px 10px; border: 1px solid var(--border); color: var(--gold-dim); margin-bottom: 1.25rem; }
+    .modelo-name { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 400; color: var(--text); margin-bottom: 0.25rem; }
+    .modelo-cap { font-size: 0.78rem; color: var(--gold); margin-bottom: 1rem; }
+    .modelo-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1.5rem; }
+    .modelo-specs { display: flex; flex-direction: column; gap: 0.4rem; padding-top: 1.25rem; border-top: 1px solid var(--border2); }
+    .spec-row { display: flex; justify-content: space-between; font-size: 0.75rem; }
+    .spec-label { color: var(--text-dim); }
+    .spec-val { color: var(--text-muted); }
+    .diferenciais { background: var(--bg2); padding: 7rem 3rem; }
+    .dif-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 2rem; margin-top: 3rem; }
+    .dif-item { display: flex; gap: 1rem; align-items: flex-start; padding: 1.5rem; background: var(--bg3); border: 1px solid var(--border2); }
+    .dif-icon { width: 36px; height: 36px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .dif-icon svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+    .dif-text h4 { font-size: 0.88rem; font-weight: 500; color: var(--text); margin-bottom: 0.3rem; }
+    .dif-text p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.65; }
+    .produtos-relacionados { padding: 7rem 3rem; }
+    .rel-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border2); margin-top: 2.5rem; }
+    .rel-card { background: var(--bg); padding: 2rem; display: block; text-decoration: none; transition: background 0.2s; }
+    .rel-card:hover { background: var(--bg3); }
+    .rel-name { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--text); margin-bottom: 0.4rem; }
+    .rel-text { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 1rem; }
+    .rel-link { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-dim); }
+    @media(max-width:960px){
+      .prod-hero{grid-template-columns:1fr;gap:3rem;padding:calc(var(--nav-h)+3rem) 1.5rem 3rem;}
+      .modelos-section,.diferenciais,.produtos-relacionados{padding:5rem 1.5rem;}
+      .modelos-grid,.rel-grid{grid-template-columns:1fr;}
+      .dif-grid{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+<div data-nav></div>
+
+<div class="prod-hero">
+  <div>
+    <span class="section-label anim-1">Equipamentos de panificação</span>
+    <h1 class="anim-2">Amassadeiras<br><em>profissionais.</em></h1>
+    <div class="divider anim-3"></div>
+    <p class="anim-4" style="font-size:0.95rem;color:var(--text-muted);line-height:1.85;max-width:460px;margin-bottom:2rem">
+      As amassadeiras Sinmag combinam robustez, precisão e facilidade de operação — para massas leves e pesadas, do artesanal ao industrial.
+    </p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap">
+      <a href="../contato.html" class="btn btn-gold">Solicitar orçamento</a>
+      <a href="../contato.html" class="btn btn-outline">Falar com técnico</a>
+    </div>
+  </div>
+  <div class="prod-hero-right">
+    <div class="prod-stat"><div class="prod-stat-num">5kg–</div><div class="prod-stat-label">Capacidade mínima</div></div>
+    <div class="prod-stat"><div class="prod-stat-num">250kg</div><div class="prod-stat-label">Capacidade máxima</div></div>
+    <div class="prod-stat"><div class="prod-stat-num">Inox</div><div class="prod-stat-label">Construção profissional</div></div>
+    <div class="prod-stat"><div class="prod-stat-num">2 vel.</div><div class="prod-stat-label">Velocidades (padrão)</div></div>
+  </div>
+</div>
+
+<div class="modelos-section">
+  <span class="section-label reveal">Linha de amassadeiras</span>
+  <h2 class="reveal">Encontre o modelo<br><em>ideal</em> para você.</h2>
+  <div class="modelos-grid">
+    <div class="modelo-card reveal">
+      <div class="modelo-badge">Espiral</div>
+      <div class="modelo-name">SM-5</div>
+      <div class="modelo-cap">5 kg de farinha</div>
+      <div class="modelo-desc">Ideal para padarias artesanais e pequenas produções. Compacta, silenciosa e eficiente.</div>
+      <div class="modelo-specs">
+        <div class="spec-row"><span class="spec-label">Capacidade</span><span class="spec-val">5 kg farinha / 8 L</span></div>
+        <div class="spec-row"><span class="spec-label">Velocidades</span><span class="spec-val">2 velocidades</span></div>
+        <div class="spec-row"><span class="spec-label">Motor</span><span class="spec-val">0,75 kW</span></div>
+        <div class="spec-row"><span class="spec-label">Tensão</span><span class="spec-val">220V monofásico</span></div>
+      </div>
+    </div>
+    <div class="modelo-card reveal d1">
+      <div class="modelo-badge">Espiral</div>
+      <div class="modelo-name">SM-20</div>
+      <div class="modelo-cap">20 kg de farinha</div>
+      <div class="modelo-desc">Para padarias de médio porte. Alta produtividade com controle preciso do ponto de massa.</div>
+      <div class="modelo-specs">
+        <div class="spec-row"><span class="spec-label">Capacidade</span><span class="spec-val">20 kg farinha / 32 L</span></div>
+        <div class="spec-row"><span class="spec-label">Velocidades</span><span class="spec-val">2 velocidades</span></div>
+        <div class="spec-row"><span class="spec-label">Motor</span><span class="spec-val">2,2 kW</span></div>
+        <div class="spec-row"><span class="spec-label">Tensão</span><span class="spec-val">220/380V trifásico</span></div>
+      </div>
+    </div>
+    <div class="modelo-card reveal d2">
+      <div class="modelo-badge">Espiral</div>
+      <div class="modelo-name">SM-50</div>
+      <div class="modelo-cap">50 kg de farinha</div>
+      <div class="modelo-desc">Alta capacidade para produção intensa. Cuba removível e painel com temporizador digital.</div>
+      <div class="modelo-specs">
+        <div class="spec-row"><span class="spec-label">Capacidade</span><span class="spec-val">50 kg farinha / 80 L</span></div>
+        <div class="spec-row"><span class="spec-label">Velocidades</span><span class="spec-val">2 velocidades</span></div>
+        <div class="spec-row"><span class="spec-label">Motor</span><span class="spec-val">5,5 kW</span></div>
+        <div class="spec-row"><span class="spec-label">Tensão</span><span class="spec-val">220/380V trifásico</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:1.5rem;text-align:center">
+    <p style="font-size:0.8rem;color:var(--text-dim);margin-bottom:1rem">Linha completa com capacidades de 5 a 250 kg. Consulte nossa equipe para o modelo ideal.</p>
+    <a href="../contato.html" class="btn btn-outline">Ver catálogo completo</a>
+  </div>
+</div>
+
+<div class="diferenciais">
+  <span class="section-label reveal">Por que escolher Sinmag</span>
+  <h2 class="reveal">Diferenciais das<br>amassadeiras <em>Sinmag.</em></h2>
+  <div class="dif-grid">
+    <div class="dif-item reveal">
+      <div class="dif-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div class="dif-text">
+        <h4>Construção em aço inox</h4>
+        <p>Estrutura e cuba em aço inox 304 de alta espessura, resistente à corrosão e fácil de higienizar — ideal para ambientes de produção alimentar.</p>
+      </div>
+    </div>
+    <div class="dif-item reveal d1">
+      <div class="dif-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M2 12h4M18 12h4"/></svg></div>
+      <div class="dif-text">
+        <h4>Espiral de alta eficiência</h4>
+        <p>Geometria do espiral desenvolvida para garantir oxigenação ideal da massa, menor aquecimento e ponto perfeito em menos tempo.</p>
+      </div>
+    </div>
+    <div class="dif-item reveal">
+      <div class="dif-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <div class="dif-text">
+        <h4>Baixo consumo energético</h4>
+        <p>Motores de alta eficiência com menor consumo por kg de massa processada — reduzindo custos operacionais sem perda de performance.</p>
+      </div>
+    </div>
+    <div class="dif-item reveal d1">
+      <div class="dif-icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div>
+      <div class="dif-text">
+        <h4>Manutenção simples</h4>
+        <p>Projeto mecânico pensado para facilitar acesso aos componentes internos, reduzindo tempo e custo de manutenção preventiva.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="produtos-relacionados">
+  <span class="section-label reveal">Explore a linha</span>
+  <h2 class="reveal">Outros <em>equipamentos.</em></h2>
+  <div class="rel-grid">
+    <a href="cilindros.html" class="rel-card reveal">
+      <div class="rel-name">Cilindros</div>
+      <div class="rel-text">Laminação precisa de massas com regulagem micrométrica de espessura.</div>
+      <span class="rel-link">Ver linha →</span>
+    </a>
+    <a href="modeladoras.html" class="rel-card reveal d1">
+      <div class="rel-name">Modeladoras</div>
+      <div class="rel-text">Modelagem uniforme de pães franceses e baguetes com alta velocidade.</div>
+      <span class="rel-link">Ver linha →</span>
+    </a>
+    <a href="fornos.html" class="rel-card reveal d2">
+      <div class="rel-name">Fornos</div>
+      <div class="rel-text">Lastro, convecção e rotativos para pão artesanal e produção industrial.</div>
+      <span class="rel-link">Ver linha →</span>
+    </a>
+  </div>
+</div>
+
+<div data-footer></div>
+<script src="../components.js"></script>
+</body>
+</html>

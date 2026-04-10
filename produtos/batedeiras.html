@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Batedeiras Planetárias Profissionais | Sinmag Brasil</title>
+  <meta name="description" content="Batedeiras planetárias Sinmag para confeitaria e panificação. Vários volumes, velocidades variáveis e construção em aço inox.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .prod-hero{padding:calc(var(--nav-h)+5rem) 3rem 5rem;background:var(--bg2);border-bottom:1px solid var(--border2);display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:end;}
+    .prod-hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border2);}
+    .prod-stat{background:var(--bg2);padding:1.5rem;}
+    .prod-stat-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--gold);}
+    .prod-stat-label{font-size:0.75rem;color:var(--text-muted);}
+    .modelos-section{padding:7rem 3rem;}
+    .modelos-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border2);margin-top:3rem;}
+    .modelo-card{background:var(--bg);padding:2rem 1.5rem;position:relative;overflow:hidden;transition:background 0.2s;}
+    .modelo-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 0.35s;}
+    .modelo-card:hover{background:var(--bg3);}.modelo-card:hover::after{transform:scaleX(1);}
+    .modelo-badge{display:inline-block;font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;padding:3px 10px;border:1px solid var(--border);color:var(--gold-dim);margin-bottom:1.25rem;}
+    .modelo-name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:var(--text);margin-bottom:0.25rem;}
+    .modelo-cap{font-size:0.78rem;color:var(--gold);margin-bottom:1rem;}
+    .modelo-desc{font-size:0.78rem;color:var(--text-muted);line-height:1.65;margin-bottom:1.5rem;}
+    .modelo-specs{display:flex;flex-direction:column;gap:0.4rem;padding-top:1.25rem;border-top:1px solid var(--border2);}
+    .spec-row{display:flex;justify-content:space-between;font-size:0.72rem;}
+    .spec-label{color:var(--text-dim);}.spec-val{color:var(--text-muted);}
+    .dif-section{background:var(--bg2);padding:7rem 3rem;}
+    .dif-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;margin-top:3rem;}
+    .dif-item{display:flex;gap:1rem;padding:1.5rem;background:var(--bg3);border:1px solid var(--border2);}
+    .dif-icon{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .dif-icon svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.5;}
+    .dif-text h4{font-size:0.88rem;font-weight:500;color:var(--text);margin-bottom:0.3rem;}
+    .dif-text p{font-size:0.78rem;color:var(--text-muted);line-height:1.65;}
+    .acessorios-section{padding:7rem 3rem;}
+    .acessorios-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border2);margin-top:3rem;}
+    .acessorio-card{background:var(--bg);padding:2rem;}
+    .acessorio-name{font-size:0.9rem;font-weight:500;color:var(--text);margin-bottom:0.4rem;}
+    .acessorio-text{font-size:0.78rem;color:var(--text-muted);line-height:1.6;}
+    .rel-section{padding:7rem 3rem;}
+    .rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border2);margin-top:2.5rem;}
+    .rel-card{background:var(--bg);padding:2rem;display:block;text-decoration:none;transition:background 0.2s;}
+    .rel-card:hover{background:var(--bg3);}
+    .rel-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--text);margin-bottom:0.4rem;}
+    .rel-text{font-size:0.78rem;color:var(--text-muted);margin-bottom:1rem;}
+    .rel-link{font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold-dim);}
+    @media(max-width:960px){.prod-hero{grid-template-columns:1fr;gap:3rem;padding:calc(var(--nav-h)+3rem) 1.5rem 3rem;}.modelos-section,.dif-section,.acessorios-section,.rel-section{padding:5rem 1.5rem;}.modelos-grid{grid-template-columns:1fr 1fr;}.rel-grid,.acessorios-grid{grid-template-columns:1fr;}.dif-grid{grid-template-columns:1fr;}}
+    @media(max-width:600px){.modelos-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+<div data-nav></div>
+<div class="prod-hero">
+  <div>
+    <span class="section-label anim-1">Equipamentos Sinmag</span>
+    <h1 class="anim-2">Batedeiras<br><em>planetárias.</em></h1>
+    <div class="divider anim-3"></div>
+    <p class="anim-4" style="font-size:0.95rem;color:var(--text-muted);line-height:1.85;max-width:460px;margin-bottom:2rem">Da confeitaria artesanal à produção industrial — batedeiras planetárias Sinmag em múltiplos volumes com velocidade variável, cuba em inox e conjunto completo de acessórios.</p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap"><a href="../contato.html" class="btn btn-gold">Solicitar orçamento</a><a href="../contato.html" class="btn btn-outline">Falar com técnico</a></div>
+  </div>
+  <div class="prod-hero-stats">
+    <div class="prod-stat"><div class="prod-stat-num">5–80L</div><div class="prod-stat-label">Faixa de volume</div></div>
+    <div class="prod-stat"><div class="prod-stat-num">3</div><div class="prod-stat-label">Acessórios inclusos</div></div>
+    <div class="prod-stat"><div class="prod-stat-num">Inox</div><div class="prod-stat-label">Cuba e estrutura</div></div>
+    <div class="prod-stat"><div class="prod-stat-num">Variável</div><div class="prod-stat-label">Velocidade eletrônica</div></div>
+  </div>
+</div>
+<div class="modelos-section">
+  <span class="section-label reveal">Linha de batedeiras</span>
+  <h2 class="reveal" style="margin-bottom:0">Do artesanal ao<br><em>industrial.</em></h2>
+  <div class="modelos-grid">
+    <div class="modelo-card reveal">
+      <div class="modelo-badge">Bancada</div>
+      <div class="modelo-name">SP-5</div>
+      <div class="modelo-cap">5 litros</div>
+      <div class="modelo-desc">Para confeitarias pequenas e produção artesanal. Compacta e silenciosa.</div>
+      <div class="modelo-specs">
+        <div class="spec-row"><span class="spec-label">Volume cuba</span><span class="spec-val">5 litros</span></div>
+        <div class="spec-row"><span class="spec-label">Velocidades</span><span class="spec-val">10 velocidades</span></div>
+        <div class="spec-row"><span class="spec-label">Potência</span><span class="spec-val">0,3 kW</span></div>
+        <div class="spec-row"><span class="spec-label">Tensão</span><span class="spec-val">220V mono</span></div>
+      </div>
+    </div>
+    <div class="modelo-card reveal d1">
+      <div class="modelo-badge">Piso</div>
+      <div class="modelo-name">SP-20</div>
+      <div class="modelo-cap">20 litros</div>
+      <div class="modelo-desc">Versão de piso para confeitarias de médio porte. Elevador de cuba incluso.</div>
+      <div class="modelo-specs">
+        <div class="spec-row"><span class="spec-label">Volume cuba</span><span class="spec-val">20 litros</span></div>
+        <div class="spec-row"><span class="spec-label">Velocidades</span><span class="spec-val">Variável eletrônico</span></div>
+        <div class="spec-row"><span class="spec-label">Potência</span><span class="spec-val">1,1 kW</span></div>
+        <div class="spec-row"><span class="spec-label">Cuba</span><span class="spec-val">Inox, removível</span></div>
+      </div>
+    </div>
+    <div class="modelo-card reveal d2">
+      <div class="modelo-badge">Piso</div>
+      <div class="modelo-name">SP-40</div>
+      <div class="modelo-cap">40 litros</div>
+      <div class="modelo-desc">Alta capacidade para produções intensas de creme, massa e merengue.</div>
+      <div class="modelo-specs">
+        <div class="spec-row"><span class="spec-label">Volume cuba</span><span class="spec-val">40 litros</span></div>
+        <div class="spec-row"><span class="spec-label">Velocidades</span><span class="spec-val">Variável eletrônico</span></div>
+        <div class="spec-row"><span class="spec-label">Potência</span><span class="spec-val">2,2 kW</span></div>
+        <div class="spec-row"><span class="spec-label">Proteção</span><span class="spec-val">Grade de segurança</span></div>
+      </div>
+    </div>
+    <div class="modelo-card reveal d3">
+      <div class="modelo-badge">Industrial</div>
+      <div class="modelo-name">SP-80</div>
+      <div class="modelo-cap">80 litros</div>
+      <div class="modelo-desc">Para grandes confeitarias e indústrias. Estrutura reforçada e sistema de elevação hidráulico.</div>
+      <div class="modelo-specs">
+        <div class="spec-row"><span class="spec-label">Volume cuba</span><span class="spec-val">80 litros</span></div>
+        <div class="spec-row"><span class="spec-label">Velocidades</span><span class="spec-val">Variável eletrônico</span></div>
+        <div class="spec-row"><span class="spec-label">Potência</span><span class="spec-val">4,0 kW</span></div>
+        <div class="spec-row"><span class="spec-label">Elevação</span><span class="spec-val">Hidráulica</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="acessorios-section">
+  <span class="section-label reveal">Acessórios inclusos</span>
+  <h2 class="reveal">Completa para<br><em>qualquer preparo.</em></h2>
+  <div class="acessorios-grid">
+    <div class="acessorio-card reveal">
+      <div class="acessorio-name">🪝 Gancho espiral</div>
+      <div class="acessorio-text">Para massas pesadas como pão, brioche e pizza. Desenvolve o glúten sem aquecer a massa.</div>
+    </div>
+    <div class="acessorio-card reveal d1">
+      <div class="acessorio-name">🌀 Batedor raquete</div>
+      <div class="acessorio-text">Para cremes, recheios e pastas. Garante textura homogênea sem incorporar ar excessivo.</div>
+    </div>
+    <div class="acessorio-card reveal d2">
+      <div class="acessorio-name">🔄 Batedor globo</div>
+      <div class="acessorio-text">Para chantilly, merengue, mousses e massas aeradas. Incorpora ar com eficiência máxima.</div>
+    </div>
+  </div>
+</div>
+<div class="dif-section">
+  <span class="section-label reveal">Diferenciais</span>
+  <h2 class="reveal">Performance que<br><em>inspira</em> confeiteiros.</h2>
+  <div class="dif-grid">
+    <div class="dif-item reveal"><div class="dif-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M2 12h4M18 12h4"/></svg></div><div class="dif-text"><h4>Velocidade variável eletrônica</h4><p>Controle eletrônico de velocidade sem solavancos — transição suave do lento ao rápido para cada etapa do preparo.</p></div></div>
+    <div class="dif-item reveal d1"><div class="dif-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="dif-text"><h4>Estrutura em aço pintado e inox</h4><p>Carcaça robusta em aço com pintura epóxi e cuba em aço inox 304 — resistente, higiênico e fácil de limpar.</p></div></div>
+    <div class="dif-item reveal"><div class="dif-icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div><div class="dif-text"><h4>Proteção de segurança</h4><p>Grade de proteção e interruptor de segurança que desliga o equipamento ao abrir — proteção do operador em todas as velocidades.</p></div></div>
+    <div class="dif-item reveal d1"><div class="dif-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div><div class="dif-text"><h4>Motor de alto torque</h4><p>Motor projetado para trabalho contínuo com massas pesadas — sem superaquecimento mesmo em horas de operação intensa.</p></div></div>
+  </div>
+</div>
+<div class="rel-section">
+  <span class="section-label reveal">Explore a linha</span>
+  <h2 class="reveal">Outros <em>equipamentos.</em></h2>
+  <div class="rel-grid">
+    <a href="fornos.html" class="rel-card reveal"><div class="rel-name">Fornos</div><div class="rel-text">Lastro, convecção e rotativos para toda produção.</div><span class="rel-link">Ver linha →</span></a>
+    <a href="laminadoras.html" class="rel-card reveal d1"><div class="rel-name">Laminadoras</div><div class="rel-text">Automáticas para folhados, croissants e pastelaria.</div><span class="rel-link">Ver linha →</span></a>
+    <a href="amassadeiras.html" class="rel-card reveal d2"><div class="rel-name">Amassadeiras</div><div class="rel-text">Espirais e de braço para massas pesadas.</div><span class="rel-link">Ver linha →</span></a>
+  </div>
+</div>
+<div data-footer></div>
+<script src="../components.js"></script>
+</body>
+</html>

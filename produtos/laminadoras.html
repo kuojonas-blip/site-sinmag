@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laminadoras Automáticas | Sinmag Brasil</title>
+  <meta name="description" content="Laminadoras automáticas Sinmag para massas folhadas, croissants e pães especiais. Precisão e uniformidade em alta velocidade.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .prod-hero{padding:calc(var(--nav-h)+5rem) 3rem 5rem;background:var(--bg2);border-bottom:1px solid var(--border2);display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:end;}
+    .prod-hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border2);}
+    .prod-stat{background:var(--bg2);padding:1.5rem;}
+    .prod-stat-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--gold);}
+    .prod-stat-label{font-size:0.75rem;color:var(--text-muted);}
+    .modelos-section{padding:7rem 3rem;}
+    .modelos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border2);margin-top:3rem;}
+    .modelo-card{background:var(--bg);padding:2.5rem 2rem;position:relative;overflow:hidden;transition:background 0.2s;}
+    .modelo-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 0.35s;}
+    .modelo-card:hover{background:var(--bg3);}.modelo-card:hover::after{transform:scaleX(1);}
+    .modelo-badge{display:inline-block;font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;padding:3px 10px;border:1px solid var(--border);color:var(--gold-dim);margin-bottom:1.25rem;}
+    .modelo-name{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:400;color:var(--text);margin-bottom:0.25rem;}
+    .modelo-cap{font-size:0.78rem;color:var(--gold);margin-bottom:1rem;}
+    .modelo-desc{font-size:0.8rem;color:var(--text-muted);line-height:1.7;margin-bottom:1.5rem;}
+    .modelo-specs{display:flex;flex-direction:column;gap:0.4rem;padding-top:1.25rem;border-top:1px solid var(--border2);}
+    .spec-row{display:flex;justify-content:space-between;font-size:0.75rem;}
+    .spec-label{color:var(--text-dim);}.spec-val{color:var(--text-muted);}
+    .dif-section{background:var(--bg2);padding:7rem 3rem;}
+    .dif-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;margin-top:3rem;}
+    .dif-item{display:flex;gap:1rem;padding:1.5rem;background:var(--bg3);border:1px solid var(--border2);}
+    .dif-icon{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .dif-icon svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.5;}
+    .dif-text h4{font-size:0.88rem;font-weight:500;color:var(--text);margin-bottom:0.3rem;}
+    .dif-text p{font-size:0.78rem;color:var(--text-muted);line-height:1.65;}
+    .rel-section{padding:7rem 3rem;}
+    .rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border2);margin-top:2.5rem;}
+    .rel-card{background:var(--bg);padding:2rem;display:block;text-decoration:none;transition:background 0.2s;}
+    .rel-card:hover{background:var(--bg3);}
+    .rel-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--text);margin-bottom:0.4rem;}
+    .rel-text{font-size:0.78rem;color:var(--text-muted);margin-bottom:1rem;}
+    .rel-link{font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold-dim);}
+    @media(max-width:960px){.prod-hero{grid-template-columns:1fr;gap:3rem;padding:calc(var(--nav-h)+3rem) 1.5rem 3rem;}.modelos-section,.dif-section,.rel-section{padding:5rem 1.5rem;}.modelos-grid,.rel-grid{grid-template-columns:1fr;}.dif-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+<div data-nav></div>
+<div class="prod-hero">
+  <div>
+    <span class="section-label anim-1">Equipamentos Sinmag</span>
+    <h1 class="anim-2">Laminadoras<br><em>automáticas.</em></h1>
+    <div class="divider anim-3"></div>
+    <p class="anim-4" style="font-size:0.95rem;color:var(--text-muted);line-height:1.85;max-width:460px;margin-bottom:2rem">Para massas folhadas, croissants, danish e pães especiais — laminação automática com espessura regulável, ciclos programáveis e mínima interferência de temperatura.</p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap"><a href="../contato.html" class="btn btn-gold">Solicitar orçamento</a><a href="../contato.html" class="btn btn-outline">Falar com técnico</a></div>
+  </div>
+  <div class="prod-hero-stats">
+    <div class="prod-stat"><div class="prod-stat-num">Auto</div><div class="prod-stat-label">Ciclos programáveis</div></div>
+    <div class="prod-stat"><div class="prod-stat-num">0,5mm</div><div class="prod-stat-label">Espessura mínima</div></div>
+    <div class="prod-stat"><div class="prod-stat-num">Frio</div><div class="prod-stat-label">Mesa refrigerada (opt.)</div></div>
+    <div class="prod-stat"><div class="prod-stat-num">Inox</div><div class="prod-stat-label">Rolos e mesa</div></div>
+  </div>
+</div>
+<div class="modelos-section">
+  <span class="section-label reveal">Linha de laminadoras</span>
+  <h2 class="reveal" style="margin-bottom:0">Folhados perfeitos,<br>lote após <em>lote.</em></h2>
+  <div class="modelos-grid">
+    <div class="modelo-card reveal">
+      <div class="modelo-badge">Compacta</div>
+      <div class="modelo-name">SL-400</div>
+      <div class="modelo-cap">Mesa 400mm · semiautomática</div>
+      <div class="modelo-desc">Para confeitarias e padarias artesanais. Passagem manual com regulagem micrométrica dos rolos.</div>
+      <div class="modelo-specs">
+        <div class="spec-row"><span class="spec-label">Largura mesa</span><span class="spec-val">400 mm</span></div>
+        <div class="spec-row"><span class="spec-label">Espessura</span><span class="spec-val">0,5 a 30 mm</span></div>
+        <div class="spec-row"><span class="spec-label">Acionamento</span><span class="spec-val">Motor bidirecional</span></div>
+        <div class="spec-row"><span class="spec-label">Mesa</span><span class="spec-val">Inox antiaderente</span></div>
+        <div class="spec-row"><span class="spec-label">Potência</span><span class="spec-val">0,55 kW</span></div>
+      </div>
+    </div>
+    <div class="modelo-card reveal d1">
+      <div class="modelo-badge">Standard</div>
+      <div class="modelo-name">SL-600</div>
+      <div class="modelo-cap">Mesa 600mm · automática</div>
+      <div class="modelo-desc">Laminadora automática com ciclos programáveis. Ideal para croissants, danish e massas folhadas em escala.</div>
+      <div class="modelo-specs">
+        <div class="spec-row"><span class="spec-label">Largura mesa</span><span class="spec-val">600 mm</span></div>
+        <div class="spec-row"><span class="spec-label">Espessura</span><span class="spec-val">0,5 a 40 mm</span></div>
+        <div class="spec-row"><span class="spec-label">Ciclos</span><span class="spec-val">Programáveis (até 9)</span></div>
+        <div class="spec-row"><span class="spec-label">Redutor</span><span class="spec-val">Automático por ciclo</span></div>
+        <div class="spec-row"><span class="spec-label">Potência</span><span class="spec-val">1,1 kW</span></div>
+      </div>
+    </div>
+    <div class="modelo-card reveal d2">
+      <div class="modelo-badge">Industrial</div>
+      <div class="modelo-name">SL-800</div>
+      <div class="modelo-cap">Mesa 800mm · alta produção</div>
+      <div class="modelo-desc">Para indústrias de panificação. Mesa refrigerada opcional, controle digital e porta-rolos integrado.</div>
+      <div class="modelo-specs">
+        <div class="spec-row"><span class="spec-label">Largura mesa</span><span class="spec-val">800 mm</span></div>
+        <div class="spec-row"><span class="spec-label">Espessura</span><span class="spec-val">0,5 a 50 mm</span></div>
+        <div class="spec-row"><span class="spec-label">Refrigeração</span><span class="spec-val">Mesa refrigerada (opt.)</span></div>
+        <div class="spec-row"><span class="spec-label">Painel</span><span class="spec-val">Touchscreen digital</span></div>
+        <div class="spec-row"><span class="spec-label">Potência</span><span class="spec-val">2,2 kW</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="dif-section">
+  <span class="section-label reveal">Diferenciais</span>
+  <h2 class="reveal">Tecnologia para<br>a melhor <em>viennoiserie.</em></h2>
+  <div class="dif-grid">
+    <div class="dif-item reveal"><div class="dif-icon"><svg viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="1"/><path d="M6 8V6M18 8V6"/></svg></div><div class="dif-text"><h4>Ciclos programáveis</h4><p>Programme o número de passadas e a redução de espessura por ciclo — laminação automática sem intervenção constante do operador.</p></div></div>
+    <div class="dif-item reveal d1"><div class="dif-icon"><svg viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z"/></svg></div><div class="dif-text"><h4>Mesa refrigerada (opcional)</h4><p>Mantém a massa fria durante a laminação — fundamental para croissants e folhados que exigem temperatura controlada da manteiga.</p></div></div>
+    <div class="dif-item reveal"><div class="dif-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/></svg></div><div class="dif-text"><h4>Rolos em inox temperado</h4><p>Superfície de altíssima dureza e baixíssima rugosidade para laminação uniforme e higienização fácil entre produções.</p></div></div>
+    <div class="dif-item reveal d1"><div class="dif-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="dif-text"><h4>Sensor antipinçamento</h4><p>Sistema de segurança que detecta obstáculos e para imediatamente — proteção do operador durante todas as fases da laminação.</p></div></div>
+  </div>
+</div>
+<div class="rel-section">
+  <span class="section-label reveal">Explore a linha</span>
+  <h2 class="reveal">Outros <em>equipamentos.</em></h2>
+  <div class="rel-grid">
+    <a href="cilindros.html" class="rel-card reveal"><div class="rel-name">Cilindros</div><div class="rel-text">Laminação manual com regulagem micrométrica.</div><span class="rel-link">Ver linha →</span></a>
+    <a href="batedeiras.html" class="rel-card reveal d1"><div class="rel-name">Batedeiras</div><div class="rel-text">Planetárias para cremes, massas e recheios.</div><span class="rel-link">Ver linha →</span></a>
+    <a href="fornos.html" class="rel-card reveal d2"><div class="rel-name">Fornos</div><div class="rel-text">Lastro e convecção para folhados e viennoiserie.</div><span class="rel-link">Ver linha →</span></a>
+  </div>
+</div>
+<div data-footer></div>
+<script src="../components.js"></script>
+</body>
+</html>

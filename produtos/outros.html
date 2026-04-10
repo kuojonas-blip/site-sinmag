@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Divisoras, Pesadeiras e Acessórios | Sinmag Brasil</title>
+  <meta name="description" content="Divisoras, pesadeiras, cortadoras e acessórios Sinmag para panificação profissional. Complete sua linha de produção.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .prod-hero{padding:calc(var(--nav-h)+5rem) 3rem 5rem;background:var(--bg2);border-bottom:1px solid var(--border2);}
+    .prod-hero-inner{max-width:680px;}
+    .eq-section{padding:7rem 3rem;}
+    .eq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border2);margin-top:3rem;}
+    .eq-card{background:var(--bg);padding:2.5rem 2rem;position:relative;overflow:hidden;transition:background 0.2s;}
+    .eq-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 0.35s;}
+    .eq-card:hover{background:var(--bg3);}.eq-card:hover::after{transform:scaleX(1);}
+    .eq-icon{width:44px;height:44px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;transition:border-color 0.2s;}
+    .eq-card:hover .eq-icon{border-color:var(--gold-dim);}
+    .eq-icon svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.5;}
+    .eq-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;color:var(--text);margin-bottom:0.5rem;}
+    .eq-desc{font-size:0.8rem;color:var(--text-muted);line-height:1.7;margin-bottom:1.5rem;}
+    .eq-specs{display:flex;flex-direction:column;gap:0.35rem;padding-top:1.25rem;border-top:1px solid var(--border2);}
+    .spec-row{display:flex;justify-content:space-between;font-size:0.75rem;}
+    .spec-label{color:var(--text-dim);}.spec-val{color:var(--text-muted);}
+    .cta-section{background:var(--bg2);padding:6rem 3rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.5rem;border-top:1px solid var(--border2);}
+    @media(max-width:960px){.prod-hero{padding:calc(var(--nav-h)+3rem) 1.5rem 3rem;}.eq-section,.cta-section{padding:5rem 1.5rem;}.eq-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+<div data-nav></div>
+<div class="prod-hero">
+  <div class="prod-hero-inner">
+    <span class="section-label anim-1">Equipamentos Sinmag</span>
+    <h1 class="anim-2">Divisoras,<br>pesadeiras e<br><em>acessórios.</em></h1>
+    <div class="divider anim-3"></div>
+    <p class="anim-4" style="font-size:0.95rem;color:var(--text-muted);line-height:1.85;max-width:500px;margin-bottom:2rem">Complete sua linha de produção com os equipamentos complementares Sinmag — precisão, durabilidade e integração com toda a linha principal.</p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap">
+      <a href="../contato.html" class="btn btn-gold">Solicitar orçamento</a>
+      <a href="../contato.html" class="btn btn-outline">Ver catálogo completo</a>
+    </div>
+  </div>
+</div>
+
+<div class="eq-section">
+  <span class="section-label reveal">Linha complementar</span>
+  <h2 class="reveal" style="margin-bottom:0">Cada etapa da<br>produção <em>coberta.</em></h2>
+  <div class="eq-grid">
+    <div class="eq-card reveal">
+      <div class="eq-icon"><svg viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg></div>
+      <div class="eq-name">Divisoras de Massa</div>
+      <div class="eq-desc">Divisão volumétrica precisa e rápida de massas em porções iguais. Modelos de 8 a 36 divisões por ciclo.</div>
+      <div class="eq-specs">
+        <div class="spec-row"><span class="spec-label">Divisões</span><span class="spec-val">8 a 36 por ciclo</span></div>
+        <div class="spec-row"><span class="spec-label">Peso por peça</span><span class="spec-val">30 a 150g</span></div>
+        <div class="spec-row"><span class="spec-label">Acionamento</span><span class="spec-val">Manual ou hidráulico</span></div>
+        <div class="spec-row"><span class="spec-label">Construção</span><span class="spec-val">Aço inox</span></div>
+      </div>
+    </div>
+    <div class="eq-card reveal d1">
+      <div class="eq-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3v4M12 17v2M12 11v2"/></svg></div>
+      <div class="eq-name">Pesadeiras Digitais</div>
+      <div class="eq-desc">Pesagem de ingredientes com alta precisão. Tara automática, memória de receitas e comunicação com sistemas de produção.</div>
+      <div class="eq-specs">
+        <div class="spec-row"><span class="spec-label">Capacidade</span><span class="spec-val">6 a 60 kg</span></div>
+        <div class="spec-row"><span class="spec-label">Precisão</span><span class="spec-val">±2g</span></div>
+        <div class="spec-row"><span class="spec-label">Display</span><span class="spec-val">Digital retroiluminado</span></div>
+        <div class="spec-row"><span class="spec-label">Memória</span><span class="spec-val">99 receitas</span></div>
+      </div>
+    </div>
+    <div class="eq-card reveal d2">
+      <div class="eq-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg></div>
+      <div class="eq-name">Booleadoras</div>
+      <div class="eq-desc">Arredondamento automático de porções de massa para pré-forma perfeita antes da modelagem. Até 3600 peças/hora.</div>
+      <div class="eq-specs">
+        <div class="spec-row"><span class="spec-label">Capacidade</span><span class="spec-val">Até 3600 peças/hora</span></div>
+        <div class="spec-row"><span class="spec-label">Peso por peça</span><span class="spec-val">30 a 300g</span></div>
+        <div class="spec-row"><span class="spec-label">Superfície</span><span class="spec-val">Antiaderente</span></div>
+        <div class="spec-row"><span class="spec-label">Potência</span><span class="spec-val">0,37 kW</span></div>
+      </div>
+    </div>
+    <div class="eq-card reveal">
+      <div class="eq-icon"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></div>
+      <div class="eq-name">Cortadoras de Pão</div>
+      <div class="eq-desc">Fatiamento uniforme de pães de forma, bolo e sanduíche. Lâminas intercambiáveis para diferentes espessuras.</div>
+      <div class="eq-specs">
+        <div class="spec-row"><span class="spec-label">Fatias</span><span class="spec-val">10 a 25 mm</span></div>
+        <div class="spec-row"><span class="spec-label">Largura</span><span class="spec-val">Até 220 mm</span></div>
+        <div class="spec-row"><span class="spec-label">Lâminas</span><span class="spec-val">Aço inox intercambiáveis</span></div>
+        <div class="spec-row"><span class="spec-label">Acionamento</span><span class="spec-val">Manual ou elétrico</span></div>
+      </div>
+    </div>
+    <div class="eq-card reveal d1">
+      <div class="eq-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+      <div class="eq-name">Dosadoras de Recheio</div>
+      <div class="eq-desc">Dosagem precisa e higiênica de cremes, geleias e recheios. Pistão regulável com volume ajustável por porção.</div>
+      <div class="eq-specs">
+        <div class="spec-row"><span class="spec-label">Volume/dose</span><span class="spec-val">20 a 500 ml</span></div>
+        <div class="spec-row"><span class="spec-label">Construção</span><span class="spec-val">Inox 304</span></div>
+        <div class="spec-row"><span class="spec-label">Viscosidade</span><span class="spec-val">Baixa a alta</span></div>
+        <div class="spec-row"><span class="spec-label">Limpeza</span><span class="spec-val">Desmontagem sem ferramentas</span></div>
+      </div>
+    </div>
+    <div class="eq-card reveal d2">
+      <div class="eq-icon"><svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div>
+      <div class="eq-name">Carros e Prateleiras</div>
+      <div class="eq-desc">Carros de assamento e prateleiras inox para armazenamento, transporte e fermentação de massas dentro da câmara.</div>
+      <div class="eq-specs">
+        <div class="spec-row"><span class="spec-label">Formatos</span><span class="spec-val">60×40 e 60×80 cm</span></div>
+        <div class="spec-row"><span class="spec-label">Material</span><span class="spec-val">Aço inox 304</span></div>
+        <div class="spec-row"><span class="spec-label">Níveis</span><span class="spec-val">8, 16 ou 20 níveis</span></div>
+        <div class="spec-row"><span class="spec-label">Rodízios</span><span class="spec-val">Com freio de segurança</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cta-section reveal">
+  <span class="section-label">Precisa de algo específico?</span>
+  <h2 style="margin:0">Consulte nossa equipe<br>para <em>soluções sob medida.</em></h2>
+  <p style="font-size:0.9rem;color:var(--text-muted);max-width:460px">Nossa equipe técnica pode ajudar a encontrar o equipamento certo ou indicar a melhor combinação para sua linha de produção.</p>
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center">
+    <a href="../contato.html" class="btn btn-gold">Solicitar orçamento</a>
+    <a href="../assistencia.html" class="btn btn-outline">Assistência técnica</a>
+  </div>
+</div>
+
+<div data-footer></div>
+<script src="../components.js"></script>
+</body>
+</html>
