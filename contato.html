@@ -53,6 +53,24 @@
       .form-grid{grid-template-columns:1fr;}
     }
   </style>
+<style>
+@media(max-width:960px){
+  section { padding: 4rem 1.25rem !important; }
+  [style*='grid-template-columns: 1fr 1fr'], [style*='grid-template-columns:1fr 1fr'] {
+    grid-template-columns: 1fr !important;
+  }
+  [style*='grid-template-columns: repeat(2'] {
+    grid-template-columns: 1fr !important;
+  }
+}
+@media(max-width:600px){
+  section { padding: 3rem 1rem !important; }
+  .page-hero, .page-header { padding: calc(var(--nav-h)+2rem) 1rem 2rem !important; }
+  h1 { font-size: clamp(1.8rem, 8vw, 2.6rem) !important; }
+  [style*='display:flex'][style*='gap'] { flex-wrap: wrap; }
+  .btn { width: 100%; text-align: center; }
+}
+</style>
 </head>
 <body>
 <div data-nav></div>

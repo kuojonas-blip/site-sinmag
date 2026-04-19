@@ -20,8 +20,35 @@ const SINMAG_NAV = `
   </ul>
   <div class="nav-right">
     <a href="/contato.html" class="nav-quero">Solicitar orçamento</a>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
-</nav>`;
+</nav>
+
+<!-- Mobile Drawer -->
+<div class="nav-mobile-drawer" id="navDrawer">
+  <span class="nav-mobile-section">Produtos</span>
+  <a href="/produtos/amassadeiras.html" class="nav-mobile-sub">Amassadeiras</a>
+  <a href="/produtos/fornos.html" class="nav-mobile-sub">Fornos</a>
+  <a href="/produtos/batedeiras.html" class="nav-mobile-sub">Batedeiras</a>
+  <a href="/produtos/laminadoras.html" class="nav-mobile-sub">Laminadoras e Cilindros</a>
+  <a href="/produtos/camaras.html" class="nav-mobile-sub">Câmaras de Fermentação</a>
+  <a href="/produtos/modeladoras.html" class="nav-mobile-sub">Modeladoras</a>
+  <a href="/produtos/outros.html" class="nav-mobile-sub">Divisoras e Acessórios</a>
+
+  <span class="nav-mobile-section">Empresa</span>
+  <a href="/sobre.html" class="nav-mobile-item">Sobre a Sinmag</a>
+  <a href="/assistencia.html" class="nav-mobile-item">Assistência Técnica</a>
+  <a href="/contato.html" class="nav-mobile-item">Contato</a>
+
+  <a href="/contato.html" class="nav-mobile-cta">Solicitar orçamento</a>
+
+  <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border2)">
+    <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.5rem;">(11) 97281-9631</div>
+    <div style="font-size:0.75rem;color:var(--text-muted);">comercial@sinmag.com.br</div>
+  </div>
+</div>`;
 
 const SINMAG_FOOTER = `
 <footer>
@@ -81,12 +108,45 @@ const SINMAG_FOOTER = `
 </a>`;
 
 document.addEventListener('DOMContentLoaded', () => {
-  const navEl = document.querySelector('[data-nav]');
+  // Injetar nav e footer
+  const navEl    = document.querySelector('[data-nav]');
   const footerEl = document.querySelector('[data-footer]');
-  if (navEl) navEl.outerHTML = SINMAG_NAV;
+  if (navEl)    navEl.outerHTML    = SINMAG_NAV;
   if (footerEl) footerEl.outerHTML = SINMAG_FOOTER;
+
+  // ── HAMBURGUER ──
+  const ham    = document.getElementById('navHamburger');
+  const drawer = document.getElementById('navDrawer');
+
+  if (ham && drawer) {
+    ham.addEventListener('click', () => {
+      const isOpen = drawer.classList.toggle('open');
+      ham.classList.toggle('open', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    // Fechar ao clicar em link
+    drawer.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        drawer.classList.remove('open');
+        ham.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // Fechar ao clicar fora (overlay)
+    document.addEventListener('click', e => {
+      if (!drawer.contains(e.target) && !ham.contains(e.target)) {
+        drawer.classList.remove('open');
+        ham.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+  }
+
+  // ── SCROLL REVEAL ──
   const obs = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1 });
+  }, { threshold: 0.08 });
   document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 });

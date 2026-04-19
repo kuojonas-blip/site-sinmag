@@ -2,125 +2,359 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Câmaras de Fermentação e Retardo | Sinmag Brasil</title>
-  <meta name="description" content="Câmaras de fermentação e retardo Sinmag. Controle preciso de temperatura e umidade para pães artesanais e produção industrial.">
+  <title>Câmaras de Fermentação e Divisoras | Sinmag Brasil</title>
   <link rel="stylesheet" href="../style.css">
   <style>
-    .prod-hero{padding:calc(var(--nav-h)+5rem) 3rem 5rem;background:var(--navy2);border-bottom:1px solid var(--border2);display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:end;}
-    .prod-hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border2);}
-    .prod-stat{background:var(--navy2);padding:1.5rem;}
-    .prod-stat-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--cyan);}
-    .prod-stat-label{font-size:0.75rem;color:var(--text-muted);}
-    .modelos-section{padding:7rem 3rem;}
-    .modelos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border2);margin-top:3rem;}
-    .modelo-card{background:var(--bg);padding:2.5rem 2rem;position:relative;overflow:hidden;transition:background 0.2s;}
-    .modelo-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--cyan);transform:scaleX(0);transform-origin:left;transition:transform 0.35s;}
-    .modelo-card:hover{background:var(--navy3);}.modelo-card:hover::after{transform:scaleX(1);}
-    .modelo-badge{display:inline-block;font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;padding:3px 10px;border:1px solid var(--border);color:var(--blue-mid);margin-bottom:1.25rem;}
-    .modelo-name{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:400;color:var(--text);margin-bottom:0.25rem;}
-    .modelo-cap{font-size:0.78rem;color:var(--cyan);margin-bottom:1rem;}
-    .modelo-desc{font-size:0.8rem;color:var(--text-muted);line-height:1.7;margin-bottom:1.5rem;}
-    .modelo-specs{display:flex;flex-direction:column;gap:0.4rem;padding-top:1.25rem;border-top:1px solid var(--border2);}
-    .spec-row{display:flex;justify-content:space-between;font-size:0.75rem;}
-    .spec-label{color:var(--text-dim);}.spec-val{color:var(--text-muted);}
-    .dif-section{background:var(--navy2);padding:7rem 3rem;}
-    .dif-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;margin-top:3rem;}
-    .dif-item{display:flex;gap:1rem;padding:1.5rem;background:var(--navy3);border:1px solid var(--border2);}
-    .dif-icon{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-    .dif-icon svg{width:16px;height:16px;stroke:var(--cyan);fill:none;stroke-width:1.5;}
-    .dif-text h4{font-size:0.88rem;font-weight:500;color:var(--text);margin-bottom:0.3rem;}
-    .dif-text p{font-size:0.78rem;color:var(--text-muted);line-height:1.65;}
-    .rel-section{padding:7rem 3rem;}
-    .rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border2);margin-top:2.5rem;}
-    .rel-card{background:var(--bg);padding:2rem;display:block;text-decoration:none;transition:background 0.2s;}
-    .rel-card:hover{background:var(--navy3);}
-    .rel-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--text);margin-bottom:0.4rem;}
-    .rel-text{font-size:0.78rem;color:var(--text-muted);margin-bottom:1rem;}
-    .rel-link{font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--blue-mid);}
-    @media(max-width:960px){.prod-hero{grid-template-columns:1fr;gap:3rem;padding:calc(var(--nav-h)+3rem) 1.5rem 3rem;}.modelos-section,.dif-section,.rel-section{padding:5rem 1.5rem;}.modelos-grid,.rel-grid{grid-template-columns:1fr;}.dif-grid{grid-template-columns:1fr;}}
-  </style>
+    .page-header{padding:calc(var(--nav-h)+3.5rem) 2.5rem 3rem;background:var(--navy2);border-bottom:1px solid var(--border);}
+    .products-section{padding:3rem 2.5rem;}
+    .section-divider{font-size:0.68rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--cyan);padding:1.5rem 0 1rem;border-bottom:1px solid var(--border2);margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;}
+    .section-divider-desc{font-family:'Inter',sans-serif;font-weight:300;letter-spacing:0;text-transform:none;color:var(--text-dim);font-size:0.72rem;}
+    .model-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.5rem;margin-bottom:3rem;}
+    .model-card{background:var(--navy2);border:1px solid var(--border);border-radius:3px;overflow:hidden;transition:border-color 0.2s,background 0.2s;text-decoration:none;display:block;}
+    .model-card:hover{border-color:var(--blue);background:var(--navy3);}
+    .model-card-header{background:var(--navy3);padding:1.25rem 1.5rem;border-bottom:1px solid var(--border2);display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;}
+    .model-card-tag{font-size:0.62rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:6px;display:block;}
+    .model-card-name{font-family:'Barlow',sans-serif;font-size:1.4rem;font-weight:700;color:var(--white);}
+    .model-card-nr{font-size:0.65rem;font-weight:600;color:var(--blue);background:var(--navy4);padding:3px 8px;border-radius:2px;border:1px solid var(--border);margin-top:4px;display:inline-block;flex-shrink:0;}
+    .model-card-body{padding:1.25rem 1.5rem;}
+    .model-spec-row{display:flex;justify-content:space-between;align-items:center;padding:0.45rem 0;border-bottom:1px solid var(--border2);font-size:0.8rem;}
+    .model-spec-row:last-child{border-bottom:none;}
+    .model-spec-label{color:var(--text-muted);}
+    .model-spec-val{color:var(--white);font-weight:500;text-align:right;}
+    .model-card-footer{padding:1rem 1.5rem;border-top:1px solid var(--border2);display:flex;justify-content:space-between;align-items:center;}
+    .model-card-cta{font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue);transition:color 0.2s;}
+    .model-card:hover .model-card-cta{color:var(--cyan);}
+    .model-card-dl{font-size:0.7rem;font-weight:600;color:var(--text-muted);display:flex;align-items:center;gap:5px;transition:color 0.2s;}
+    .model-card-dl:hover{color:var(--cyan);}
+    .model-card-dl svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;}
+    .cta-strip{background:var(--navy2);border-top:1px solid var(--border);padding:3rem 2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;}
+    @media(max-width:960px){.page-header{padding:calc(var(--nav-h)+2rem) 1.25rem 2rem;}.products-section{padding:2rem 1.25rem;}.model-grid{grid-template-columns:1fr;}.cta-strip{padding:2rem 1.25rem;}}
+  
+    /* ── MOBILE ≤600px ── */
+    @media(max-width:600px){
+      .page-header, .ficha-hero { padding: calc(var(--nav-h)+1.5rem) 1rem 2rem !important; }
+      .products-section, .tipo-content { padding: 1.75rem 1rem !important; }
+      .model-grid { grid-template-columns: 1fr !important; }
+      .model-card-name { font-size: 1.2rem; }
+      .model-spec-row { font-size: 0.75rem; }
+      .model-card-footer { flex-wrap: wrap; gap: 0.5rem; }
+      .cta-strip { flex-direction: column; padding: 2rem 1rem !important; }
+      .cta-strip .btn { width: 100%; text-align: center; }
+      .tipo-tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .tipo-tab { font-size: 0.72rem; padding: 0.75rem 1rem; white-space: nowrap; }
+      .section-divider { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+      .section-divider-desc { display: none; }
+    }
+</style>
 </head>
 <body>
 <div data-nav></div>
-<div class="prod-hero">
+
+<div class="page-header">
+  <span class="section-label anim-1">Equipamentos Sinmag</span>
+  <h1 class="anim-2">Câmaras de <em>Fermentação</em></h1>
+  <p class="anim-3" style="font-size:0.9rem;color:var(--text-muted);line-height:1.8;max-width:640px;margin-top:1rem">Fermentadoras, câmaras climáticas Roll-in e câmaras de bancada para controle preciso da fermentação. Painel digital, aço inoxidável e operação em 3 etapas: Retardo, Recuperação e Fermentação.</p>
+</div>
+
+<div class="products-section">
+
+  <!-- FERMENTADORA -->
+  <div class="section-divider reveal">Fermentadora <span class="section-divider-desc">16 bandejas · Vidro temperado duplo · Controle de temperatura e umidade · Rodízios</span></div>
+  <div class="model-grid">
+
+    <a href="#" class="model-card reveal" onclick="event.preventDefault()">
+      <div class="model-card-header">
+        <div><span class="model-card-tag">Fermentadora · Câmara Fermentadora</span><div class="model-card-name">SM-716</div></div>
+      </div>
+      <div class="model-card-body">
+        <div class="model-spec-row"><span class="model-spec-label">Painel</span><span class="model-spec-val">Mecânico</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Bandejas / Prateleiras</span><span class="model-spec-val">16 / 8 (40×60 cm)</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Potência</span><span class="model-spec-val">0,9 kW</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Dimensões (C×P×A)</span><span class="model-spec-val">810×1.000×128 mm</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Peso</span><span class="model-spec-val">70 kg</span></div>
+      </div>
+      <div class="model-card-footer"><span class="model-card-cta">Ver ficha →</span>
+        <a href="/fichas/FT_SM_716.pdf" class="model-card-dl" onclick="event.stopPropagation()" download><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>PDF</a>
+      </div>
+    </a>
+
+    <a href="#" class="model-card reveal d1" onclick="event.preventDefault()">
+      <div class="model-card-header">
+        <div><span class="model-card-tag">Fermentadora · Câmara Fermentadora</span><div class="model-card-name">SM-716F</div></div>
+      </div>
+      <div class="model-card-body">
+        <div class="model-spec-row"><span class="model-spec-label">Painel</span><span class="model-spec-val">Digital</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Bandejas / Prateleiras</span><span class="model-spec-val">16 / 8 (40×60 cm)</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Potência</span><span class="model-spec-val">0,9 kW</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Dimensões (C×P×A)</span><span class="model-spec-val">780×1.000×223 mm</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Peso</span><span class="model-spec-val">70 kg</span></div>
+      </div>
+      <div class="model-card-footer"><span class="model-card-cta">Ver ficha →</span>
+        <a href="/fichas/FT_SM_716F.pdf" class="model-card-dl" onclick="event.stopPropagation()" download><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>PDF</a>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- CÂMARA CLIMÁTICA COMPACTA -->
+  <div class="section-divider reveal">Câmara Climática · DC-36SA <span class="section-divider-desc">36 assadeiras · 18 andares · Vidro temperado + LED · Painel com bloqueio de fermentação</span></div>
+  <div class="model-grid">
+
+    <a href="#" class="model-card reveal" onclick="event.preventDefault()">
+      <div class="model-card-header">
+        <div><span class="model-card-tag">Câmara Climática · Câmara Climática</span><div class="model-card-name">DC-36SA</div></div>
+      </div>
+      <div class="model-card-body">
+        <div class="model-spec-row"><span class="model-spec-label">Capacidade</span><span class="model-spec-val">36 assadeiras / 18 andares</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Temperatura</span><span class="model-spec-val">0 ~ 40°C</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Tamanho assadeira</span><span class="model-spec-val">40 × 60 cm</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Potência</span><span class="model-spec-val">1,125 kW</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Dimensões (L×P×A)</span><span class="model-spec-val">755×1.280×2.215 mm</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Peso</span><span class="model-spec-val">200 kg</span></div>
+      </div>
+      <div class="model-card-footer"><span class="model-card-cta">Ver ficha →</span>
+        <a href="/fichas/FT_DC_36SA.pdf" class="model-card-dl" onclick="event.stopPropagation()" download><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>PDF</a>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- CÂMARA CLIMÁTICA ROLL-IN -->
+  <div class="section-divider reveal">Câmara Climática Roll-in · Série DC-R <span class="section-divider-desc">2 a 8 racks · 2~40°C · 3 etapas: Retardo + Recuperação + Fermentação · Painel digital · Inox + PU 50mm</span></div>
+  <div class="model-grid">
+
+    <a href="#" class="model-card reveal" onclick="event.preventDefault()">
+      <div class="model-card-header">
+        <div><span class="model-card-tag">Câmara Climática · Câmara Climática</span><div class="model-card-name">DC-2R</div></div>
+      </div>
+      <div class="model-card-body">
+        <div class="model-spec-row"><span class="model-spec-label">Capacidade</span><span class="model-spec-val">2 racks</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Temperatura</span><span class="model-spec-val">2 ~ 40°C</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Porta</span><span class="model-spec-val">Simples</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Compressor + aquecedor</span><span class="model-spec-val">1,75 hp + 4 kW</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Dimensões (L×P×A)</span><span class="model-spec-val">1.215×2.000×2.460 mm</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Peso</span><span class="model-spec-val">250 kg</span></div>
+      </div>
+      <div class="model-card-footer"><span class="model-card-cta">Ver ficha →</span>
+        <a href="/fichas/FT_DC_2R.pdf" class="model-card-dl" onclick="event.stopPropagation()" download><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>PDF</a>
+      </div>
+    </a>
+
+    <a href="#" class="model-card reveal d1" onclick="event.preventDefault()">
+      <div class="model-card-header">
+        <div><span class="model-card-tag">Câmara Climática · Câmara Climática</span><div class="model-card-name">DC-4R</div></div>
+      </div>
+      <div class="model-card-body">
+        <div class="model-spec-row"><span class="model-spec-label">Capacidade</span><span class="model-spec-val">4 racks</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Temperatura</span><span class="model-spec-val">2 ~ 40°C</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Porta</span><span class="model-spec-val">Dupla</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Compressor + aquecedor</span><span class="model-spec-val">2 hp + 6 kW</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Dimensões (L×P×A)</span><span class="model-spec-val">2.190×2.000×2.520 mm</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Peso</span><span class="model-spec-val">400 kg</span></div>
+      </div>
+      <div class="model-card-footer"><span class="model-card-cta">Ver ficha →</span>
+        <a href="/fichas/FT_DC_4R.pdf" class="model-card-dl" onclick="event.stopPropagation()" download><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>PDF</a>
+      </div>
+    </a>
+
+    <a href="#" class="model-card reveal d2" onclick="event.preventDefault()">
+      <div class="model-card-header">
+        <div><span class="model-card-tag">Câmara Climática · Câmara Climática</span><div class="model-card-name">DC-6R</div></div>
+      </div>
+      <div class="model-card-body">
+        <div class="model-spec-row"><span class="model-spec-label">Capacidade</span><span class="model-spec-val">6 racks</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Temperatura</span><span class="model-spec-val">2 ~ 40°C</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Porta</span><span class="model-spec-val">Dupla</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Compressor + aquecedor</span><span class="model-spec-val">1,75×2 hp + 8 kW</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Dimensões (L×P×A)</span><span class="model-spec-val">2.190×2.875×2.520 mm</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Peso</span><span class="model-spec-val">510 kg</span></div>
+      </div>
+      <div class="model-card-footer"><span class="model-card-cta">Ver ficha →</span>
+        <a href="/fichas/FT_DC_6R.pdf" class="model-card-dl" onclick="event.stopPropagation()" download><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>PDF</a>
+      </div>
+    </a>
+
+    <a href="#" class="model-card reveal" onclick="event.preventDefault()">
+      <div class="model-card-header">
+        <div><span class="model-card-tag">Câmara Climática · Câmara Climática</span><div class="model-card-name">DC-8R</div></div>
+      </div>
+      <div class="model-card-body">
+        <div class="model-spec-row"><span class="model-spec-label">Capacidade</span><span class="model-spec-val">8 racks</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Temperatura</span><span class="model-spec-val">2 ~ 40°C</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Porta</span><span class="model-spec-val">4 portas (frente e fundo)</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Compressor + aquecedor</span><span class="model-spec-val">2×2 hp + 12 kW</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Dimensões (L×P×A)</span><span class="model-spec-val">2.190×3.705×2.520 mm</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Peso</span><span class="model-spec-val">600 kg</span></div>
+      </div>
+      <div class="model-card-footer"><span class="model-card-cta">Ver ficha →</span>
+        <a href="/fichas/FT_DC_8R.pdf" class="model-card-dl" onclick="event.stopPropagation()" download><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>PDF</a>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- DIVISORAS BOLEADORAS SEMIAUTOMÁTICAS -->
+  <div class="section-divider reveal">Divisora Boleadora · Semiautomática <span class="section-divider-desc">8 segundos por ciclo · Abertura 2 lados · Acompanha 3 bandejas · NR-12</span></div>
+  <div class="model-grid">
+
+    <a href="#" class="model-card reveal" onclick="event.preventDefault()">
+      <div class="model-card-header">
+        <div><span class="model-card-tag">Boleadora · Divisora Boleadora</span><div class="model-card-name">SM-330</div></div>
+        <span class="model-card-nr">NR-12</span>
+      </div>
+      <div class="model-card-body">
+        <div class="model-spec-row"><span class="model-spec-label">Divisões</span><span class="model-spec-val">30</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Faixa de peso</span><span class="model-spec-val">30 – 100g</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Potência</span><span class="model-spec-val">0,75 kW</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Dimensões L1×L2 / P×A</span><span class="model-spec-val">650×1.720 / 710×2.050 mm</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Peso</span><span class="model-spec-val">340 kg</span></div>
+      </div>
+      <div class="model-card-footer"><span class="model-card-cta">Ver ficha →</span>
+        <a href="/fichas/FT_SM_330.pdf" class="model-card-dl" onclick="event.stopPropagation()" download><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>PDF</a>
+      </div>
+    </a>
+
+    <a href="#" class="model-card reveal d1" onclick="event.preventDefault()">
+      <div class="model-card-header">
+        <div><span class="model-card-tag">Boleadora · Divisora Boleadora</span><div class="model-card-name">SM-430</div></div>
+        <span class="model-card-nr">NR-12</span>
+      </div>
+      <div class="model-card-body">
+        <div class="model-spec-row"><span class="model-spec-label">Divisões</span><span class="model-spec-val">30</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Faixa de peso</span><span class="model-spec-val">40 – 120g</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Potência</span><span class="model-spec-val">0,75 kW</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Dimensões L1×L2 / P×A</span><span class="model-spec-val">650×1.720 / 710×2.050 mm</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Peso</span><span class="model-spec-val">340 kg</span></div>
+      </div>
+      <div class="model-card-footer"><span class="model-card-cta">Ver ficha →</span>
+        <a href="/fichas/FT_SM_430.pdf" class="model-card-dl" onclick="event.stopPropagation()" download><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>PDF</a>
+      </div>
+    </a>
+
+    <a href="#" class="model-card reveal d2" onclick="event.preventDefault()">
+      <div class="model-card-header">
+        <div><span class="model-card-tag">Boleadora · Divisora Boleadora</span><div class="model-card-name">SM-936</div></div>
+        <span class="model-card-nr">NR-12</span>
+      </div>
+      <div class="model-card-body">
+        <div class="model-spec-row"><span class="model-spec-label">Divisões</span><span class="model-spec-val">36</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Faixa de peso</span><span class="model-spec-val">20 – 70g</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Potência</span><span class="model-spec-val">0,75 kW</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Dimensões L1×L2 / P×A</span><span class="model-spec-val">650×1.720 / 710×2.050 mm</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Peso</span><span class="model-spec-val">340 kg</span></div>
+      </div>
+      <div class="model-card-footer"><span class="model-card-cta">Ver ficha →</span>
+        <a href="/fichas/FT_SM_936.pdf" class="model-card-dl" onclick="event.stopPropagation()" download><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>PDF</a>
+      </div>
+    </a>
+
+    <a href="#" class="model-card reveal" onclick="event.preventDefault()">
+      <div class="model-card-header">
+        <div><span class="model-card-tag">Boleadora · Divisora Boleadora</span><div class="model-card-name">SM-1136</div></div>
+        <span class="model-card-nr">NR-12</span>
+      </div>
+      <div class="model-card-body">
+        <div class="model-spec-row"><span class="model-spec-label">Divisões</span><span class="model-spec-val">36</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Faixa de peso</span><span class="model-spec-val">30 – 100g</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Potência</span><span class="model-spec-val">0,75 kW</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Dimensões L1×L2 / P×A</span><span class="model-spec-val">650×1.720 / 710×2.050 mm</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Peso</span><span class="model-spec-val">340 kg</span></div>
+      </div>
+      <div class="model-card-footer"><span class="model-card-cta">Ver ficha →</span>
+        <a href="/fichas/FT_SM_1136.pdf" class="model-card-dl" onclick="event.stopPropagation()" download><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>PDF</a>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- DIVISORAS AUTOMÁTICAS AY -->
+  <div class="section-divider reveal">Divisora Boleadora Automática · Série AY <span class="section-divider-desc">Hidráulica · 6.000 pç/h · 8 seg/ciclo · Cabeçote intercambiável · NR-12</span></div>
+  <div class="model-grid">
+
+    <a href="#" class="model-card reveal" onclick="event.preventDefault()">
+      <div class="model-card-header">
+        <div><span class="model-card-tag">Boleadora · Divisora Automática</span><div class="model-card-name">SM-330AY</div></div>
+        <span class="model-card-nr">NR-12</span>
+      </div>
+      <div class="model-card-body">
+        <div class="model-spec-row"><span class="model-spec-label">Divisões</span><span class="model-spec-val">30</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Faixa de peso</span><span class="model-spec-val">30 – 100g</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Produção</span><span class="model-spec-val">≈ 6.000 pç/hora</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Potência</span><span class="model-spec-val">1,3 kW</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Dimensões (C×P×A)</span><span class="model-spec-val">810×720×1.790 mm</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Peso</span><span class="model-spec-val">370 kg</span></div>
+      </div>
+      <div class="model-card-footer"><span class="model-card-cta">Ver ficha →</span>
+        <a href="/fichas/FT_SM_330AY.pdf" class="model-card-dl" onclick="event.stopPropagation()" download><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>PDF</a>
+      </div>
+    </a>
+
+    <a href="#" class="model-card reveal d1" onclick="event.preventDefault()">
+      <div class="model-card-header">
+        <div><span class="model-card-tag">Boleadora · Divisora Automática</span><div class="model-card-name">SM-352AY</div></div>
+        <span class="model-card-nr">NR-12</span>
+      </div>
+      <div class="model-card-body">
+        <div class="model-spec-row"><span class="model-spec-label">Divisões</span><span class="model-spec-val">52</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Faixa de peso</span><span class="model-spec-val">16 – 45g</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Produção</span><span class="model-spec-val">≈ 6.000 pç/hora</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Potência</span><span class="model-spec-val">1,3 kW</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Dimensões (C×P×A)</span><span class="model-spec-val">810×720×1.790 mm</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Peso</span><span class="model-spec-val">370 kg</span></div>
+      </div>
+      <div class="model-card-footer"><span class="model-card-cta">Ver ficha →</span>
+        <a href="/fichas/FT_SM_352AY.pdf" class="model-card-dl" onclick="event.stopPropagation()" download><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>PDF</a>
+      </div>
+    </a>
+
+    <a href="#" class="model-card reveal d2" onclick="event.preventDefault()">
+      <div class="model-card-header">
+        <div><span class="model-card-tag">Boleadora · Divisora Automática</span><div class="model-card-name">SM-414AY</div></div>
+        <span class="model-card-nr">NR-12</span>
+      </div>
+      <div class="model-card-body">
+        <div class="model-spec-row"><span class="model-spec-label">Divisões</span><span class="model-spec-val">14</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Faixa de peso</span><span class="model-spec-val">130 – 250g</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Produção</span><span class="model-spec-val">≈ 6.000 pç/hora</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Potência</span><span class="model-spec-val">1,3 kW</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Dimensões (C×P×A)</span><span class="model-spec-val">810×720×1.790 mm</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Peso</span><span class="model-spec-val">370 kg</span></div>
+      </div>
+      <div class="model-card-footer"><span class="model-card-cta">Ver ficha →</span>
+        <a href="/fichas/FT_SM_414AY.pdf" class="model-card-dl" onclick="event.stopPropagation()" download><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>PDF</a>
+      </div>
+    </a>
+
+    <a href="#" class="model-card reveal" onclick="event.preventDefault()">
+      <div class="model-card-header">
+        <div><span class="model-card-tag">Boleadora · Divisora Automática</span><div class="model-card-name">SM-430AY</div></div>
+        <span class="model-card-nr">NR-12</span>
+      </div>
+      <div class="model-card-body">
+        <div class="model-spec-row"><span class="model-spec-label">Divisões</span><span class="model-spec-val">30</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Faixa de peso</span><span class="model-spec-val">40 – 130g</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Produção</span><span class="model-spec-val">≈ 6.000 pç/hora</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Potência</span><span class="model-spec-val">1,3 kW</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Dimensões (C×P×A)</span><span class="model-spec-val">810×720×1.790 mm</span></div>
+        <div class="model-spec-row"><span class="model-spec-label">Peso</span><span class="model-spec-val">370 kg</span></div>
+      </div>
+      <div class="model-card-footer"><span class="model-card-cta">Ver ficha →</span>
+        <a href="/fichas/FT_SM_430AY.pdf" class="model-card-dl" onclick="event.stopPropagation()" download><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>PDF</a>
+      </div>
+    </a>
+
+  </div>
+
+</div>
+
+<div class="cta-strip">
   <div>
-    <span class="section-label anim-1">Equipamentos Sinmag</span>
-    <h1 class="anim-2">Câmaras de<br><em>fermentação.</em></h1>
-    <div class="divider anim-3"></div>
-    <p class="anim-4" style="font-size:0.95rem;color:var(--text-muted);line-height:1.85;max-width:460px;margin-bottom:2rem">Controle preciso de temperatura e umidade para fermentação controlada e retardo de massas — garantindo pães com sabor, textura e aroma superiores em qualquer horário.</p>
-    <div style="display:flex;gap:1rem;flex-wrap:wrap"><a href="../contato.html" class="btn btn-gold">Solicitar orçamento</a><a href="../contato.html" class="btn btn-outline">Falar com técnico</a></div>
+    <p style="font-size:0.9rem;color:var(--white);font-weight:600;margin-bottom:4px">Dimensione a câmara ideal para sua produção</p>
+    <p style="font-size:0.82rem;color:var(--text-muted)">Nossa equipe técnica projeta a solução certa para o seu volume e espaço disponível.</p>
   </div>
-  <div class="prod-hero-stats">
-    <div class="prod-stat"><div class="prod-stat-num">±0,5°C</div><div class="prod-stat-label">Precisão de temperatura</div></div>
-    <div class="prod-stat"><div class="prod-stat-num">±2%</div><div class="prod-stat-label">Controle de umidade</div></div>
-    <div class="prod-stat"><div class="prod-stat-num">-5°C</div><div class="prod-stat-label">Temperatura mínima</div></div>
-    <div class="prod-stat"><div class="prod-stat-num">40°C</div><div class="prod-stat-label">Temperatura máxima</div></div>
-  </div>
+  <a href="/contato.html" class="btn btn-primary">Falar com consultor</a>
 </div>
-<div class="modelos-section">
-  <span class="section-label reveal">Linha de câmaras</span>
-  <h2 class="reveal" style="margin-bottom:0">Fermentação sob<br><em>controle</em> total.</h2>
-  <div class="modelos-grid">
-    <div class="modelo-card reveal">
-      <div class="modelo-badge">Fermentação</div>
-      <div class="modelo-name">CF-8</div>
-      <div class="modelo-cap">8 níveis · 1 carro 60×80</div>
-      <div class="modelo-desc">Câmara de fermentação para padarias de médio porte. Temperatura e umidade controladas com precisão.</div>
-      <div class="modelo-specs">
-        <div class="spec-row"><span class="spec-label">Capacidade</span><span class="spec-val">1 carro 60×80cm, 8 nív.</span></div>
-        <div class="spec-row"><span class="spec-label">Temperatura</span><span class="spec-val">10 a 40°C</span></div>
-        <div class="spec-row"><span class="spec-label">Umidade</span><span class="spec-val">60 a 95% UR</span></div>
-        <div class="spec-row"><span class="spec-label">Display</span><span class="spec-val">Digital com timer</span></div>
-        <div class="spec-row"><span class="spec-label">Potência</span><span class="spec-val">1,5 kW</span></div>
-      </div>
-    </div>
-    <div class="modelo-card reveal d1">
-      <div class="modelo-badge">Retardadora</div>
-      <div class="modelo-name">CR-16</div>
-      <div class="modelo-cap">16 níveis · retardo e fermentação</div>
-      <div class="modelo-desc">Câmara combinada de retardo e fermentação. Programme o ciclo completo e tenha pão pronto no horário exato.</div>
-      <div class="modelo-specs">
-        <div class="spec-row"><span class="spec-label">Capacidade</span><span class="spec-val">2 carros 60×80cm</span></div>
-        <div class="spec-row"><span class="spec-label">Temperatura</span><span class="spec-val">-5 a 40°C</span></div>
-        <div class="spec-row"><span class="spec-label">Umidade</span><span class="spec-val">50 a 95% UR</span></div>
-        <div class="spec-row"><span class="spec-label">Programação</span><span class="spec-val">Ciclo automático 24h</span></div>
-        <div class="spec-row"><span class="spec-label">Potência</span><span class="spec-val">2,5 kW</span></div>
-      </div>
-    </div>
-    <div class="modelo-card reveal d2">
-      <div class="modelo-badge">Industrial</div>
-      <div class="modelo-name">CR-32</div>
-      <div class="modelo-cap">Câmara walk-in sob medida</div>
-      <div class="modelo-desc">Para grandes produções. Câmara walk-in com múltiplos carros, sistema de refrigeração dedicado e controle avançado.</div>
-      <div class="modelo-specs">
-        <div class="spec-row"><span class="spec-label">Capacidade</span><span class="spec-val">Sob medida / projeto</span></div>
-        <div class="spec-row"><span class="spec-label">Temperatura</span><span class="spec-val">-8 a 45°C</span></div>
-        <div class="spec-row"><span class="spec-label">Umidade</span><span class="spec-val">40 a 98% UR</span></div>
-        <div class="spec-row"><span class="spec-label">Programação</span><span class="spec-val">Multi-zona + remoto</span></div>
-        <div class="spec-row"><span class="spec-label">Potência</span><span class="spec-val">Sob consulta</span></div>
-      </div>
-    </div>
-  </div>
-</div>
-<div class="dif-section">
-  <span class="section-label reveal">Diferenciais</span>
-  <h2 class="reveal">O ambiente perfeito<br>para cada <em>massa.</em></h2>
-  <div class="dif-grid">
-    <div class="dif-item reveal"><div class="dif-icon"><svg viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z"/></svg></div><div class="dif-text"><h4>Controle de temperatura ±0,5°C</h4><p>Sensor de precisão e compressor de alta eficiência mantêm a temperatura exata — da fermentação lenta ao bloqueio criogênico.</p></div></div>
-    <div class="dif-item reveal d1"><div class="dif-icon"><svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg></div><div class="dif-text"><h4>Umidade controlada ±2%</h4><p>Vaporizador integrado mantém a umidade relativa ideal para cada tipo de massa — sem crosta prematura nem ressecamento.</p></div></div>
-    <div class="dif-item reveal"><div class="dif-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="dif-text"><h4>Programação de ciclo completo</h4><p>Configure o ciclo: retardo (refrigeração), aquecimento gradual e fermentação final — pão pronto exatamente quando você precisa.</p></div></div>
-    <div class="dif-item reveal d1"><div class="dif-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><div class="dif-text"><h4>Monitoramento remoto</h4><p>Modelos avançados com alertas por temperatura e acesso remoto ao painel — para acompanhar a fermentação de onde estiver.</p></div></div>
-  </div>
-</div>
-<div class="rel-section">
-  <span class="section-label reveal">Explore a linha</span>
-  <h2 class="reveal">Outros <em>equipamentos.</em></h2>
-  <div class="rel-grid">
-    <a href="fornos.html" class="rel-card reveal"><div class="rel-name">Fornos</div><div class="rel-text">Lastro, convecção e rotativos para todo tipo de produção.</div><span class="rel-link">Ver linha →</span></a>
-    <a href="amassadeiras.html" class="rel-card reveal d1"><div class="rel-name">Amassadeiras</div><div class="rel-text">Espirais e de braço para massas leves e pesadas.</div><span class="rel-link">Ver linha →</span></a>
-    <a href="modeladoras.html" class="rel-card reveal d2"><div class="rel-name">Modeladoras</div><div class="rel-text">Modelagem uniforme de pães franceses e baguetes.</div><span class="rel-link">Ver linha →</span></a>
-  </div>
-</div>
+
 <div data-footer></div>
 <script src="../components.js"></script>
 </body>
